@@ -25,9 +25,9 @@
         "WeLivebyEatingOneAnother_2026_1.jpg",
         "WeLivebyEatingOneAnother_2026_2.jpg",
         "WeLivebyEatingOneAnother_2026_3.jpg",
-        "WeLivebyEatingOneAnother_2026_4.jpg",
         "WeLivebyEatingOneAnother_2026_5.jpg",
-        "WeLivebyEatingOneAnother_2026_6.jpg"
+        "WeLivebyEatingOneAnother_2026_6.jpg",
+        "WeLivebyEatingOneAnother_2026_7.jpg"
       ]
     },
     {
@@ -69,21 +69,18 @@
       "images": [
         "DanceintheVirtualTheater_2023_1.jpg",
         "DanceintheVirtualTheater_2023_2.jpg",
-        "DanceintheVirtualTheater_2023_3.jpg",
-        "DanceintheVirtualTheater_2023_4.jpg",
-        "DanceintheVirtualTheater_2023_5.jpg",
-        "DanceintheVirtualTheater_2023_6.jpg"
+        "DanceintheVirtualTheater_2023_3.jpg"
       ]
     },
     {
       "id": "the-movement-of-converging",
       "title": "The Movement of Converging",
       "year": 2023,
-      "media": ["Media Art Performance", "Film"],
+      "media": ["Media Art Performance", "Dance Film"],
       "format": {
         "type": "video",
-        "duration": "2:25",
-        "durationSeconds": 145,
+        "duration": "1:58",
+        "durationSeconds": 118,
         "dimensions": null
       },
       "myRoles": ["Director"],
@@ -98,7 +95,6 @@
         "TheMovementofConverging_2.jpg",
         "TheMovementofConverging_3.jpg",
         "TheMovementofConverging_4.jpg",
-        "TheMovementofConverging_4_2.jpg",
         "TheMovementofConverging_5.jpg",
         "TheMovementofConverging_6.jpg"
       ]

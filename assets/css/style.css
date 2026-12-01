@@ -151,6 +151,31 @@ video {
   margin: 0 0 14px;
   font-weight: 400;
 }
+.work .summary p {
+  margin: 0 0 14px;
+}
+.work .more > summary {
+  display: inline-block;
+  margin: 4px 0 18px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--rule);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.work .more > summary::-webkit-details-marker {
+  display: none;
+}
+.work .more > summary::before {
+  content: "+ ";
+}
+.work .more[open] > summary::before {
+  content: "− ";
+}
+.work .more > summary:hover,
+.work .more > summary:focus-visible {
+  color: var(--ink);
+}
 .work .credits {
   margin: 72px 0 0;
   line-height: 22px;

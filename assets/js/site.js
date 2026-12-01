@@ -81,6 +81,28 @@
     });
   }
 
+  // Work text: an optional first block "Summary: …" (or "## Summary : …") is shown on its own;
+  // the rest goes in a collapsible "Read more" section. Lines made only of dashes are dropped.
+  function workText(md) {
+    md = md.trim().split("\n").filter(function (l) { return !/^\s*-{2,}\s*$/.test(l); }).join("\n");
+    var m = md.match(/^\s*(?:#+\s*)?(?:summary|요약)\s*:\s*([\s\S]*?)(?:\n\s*\n|$)([\s\S]*)$/i);
+    if (!m) return paragraphs(md);
+
+    var summary = el("div", { class: "summary" }, paragraphs(m[1]));
+    var rest = m[2].trim();
+    if (!rest) return [summary];
+
+    var more = LANG === "en" ? ["Read more", "Close"] : ["더 보기", "접기"];
+    var label = el("span", { text: more[0] });
+    var details = el("details", { class: "more" }, [
+      el("summary", null, [label])
+    ].concat(paragraphs(rest)));
+    details.addEventListener("toggle", function () {
+      label.textContent = more[details.open ? 1 : 0];
+    });
+    return [summary, details];
+  }
+
   function image(file, alt, eager) {
     var img = el("img", { src: IMAGES + file, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async" });
     img.addEventListener("error", function onError() {
@@ -221,7 +243,7 @@
           main.replaceChildren(el("article", { class: "work", id: "work-" + work.id }, [
             heroFrame(work),
             el("p", { class: "caption", text: caption(work) }),
-            el("div", { class: "text" }, paragraphs(md).concat([credits(work)])),
+            el("div", { class: "text" }, workText(md).concat([credits(work)])),
             el("div", { class: "gallery" }, vids.slice(1).map(function (v) {
               return el("div", { class: "frame frame--video" }, [videoEmbed(v, work.title)]);
             }).concat(rest.map(function (f) {
