@@ -2,15 +2,35 @@
   "featured": "https://youtu.be/DQ9TPYi0XHc",
   "works": {
     "we-live-by-eating-one-another": [
-      "https://youtu.be/hQwS0w2s0vo",
-      "https://youtu.be/67wEKT40REI",
-      "https://youtu.be/DQ9TPYi0XHc"
+      {
+        "url": "https://youtu.be/hQwS0w2s0vo",
+        "caption": { "en": "Performance Highlights (1:34)", "ko": "공연 하이라이트 (1:34)" }
+      },
+      {
+        "url": "https://youtu.be/67wEKT40REI",
+        "caption": { "en": "Full Performance Documentation (3:25)", "ko": "공연 전체 기록 (3:25)" }
+      },
+      {
+        "url": "https://youtu.be/DQ9TPYi0XHc",
+        "caption": { "en": "Comparative Documentation of Three Performance Sequences (3:16)", "ko": "세 공연 시퀀스 비교 기록 (3:16)" }
+      }
     ],
     "ganpan": [],
     "dance-in-the-virtual-theater": [
-      "https://youtu.be/ydGQiQHWS-M",
-      "https://youtu.be/rlRF-jgPC8c"
+      {
+        "url": "https://youtu.be/ydGQiQHWS-M",
+        "caption": { "en": "Dance Sequence (0:14)", "ko": "댄스 시퀀스 (0:14)" }
+      },
+      {
+        "url": "https://youtu.be/rlRF-jgPC8c",
+        "caption": { "en": "Interactive Web Experience / Screen Recording (0:47)", "ko": "인터랙티브 웹 경험 / 화면 녹화 (0:47)" }
+      }
     ],
-    "the-movement-of-converging": ["https://youtu.be/UsABTnScViw"]
+    "the-movement-of-converging": [
+      {
+        "url": "https://youtu.be/UsABTnScViw",
+        "caption": { "en": "Full Dance Film (1:57)", "ko": "댄스 필름 전체 영상 (1:57)" }
+      }
+    ]
   }
 }

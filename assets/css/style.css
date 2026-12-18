@@ -137,6 +137,128 @@ video {
   margin: 8px 0 0;
 }
 
+/* small text links, styled like the "Read more" toggle */
+.text-link {
+  color: var(--rule);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--ink);
+}
+
+/* ---------- HOME ---------- */
+
+/* poster and video share one 16:9 box, so nothing moves when the video starts */
+.home-video {
+  position: relative;
+}
+.frame.home-video img,
+.frame.home-video video {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.home-video video {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.home-video.is-playing video {
+  opacity: 1;
+}
+
+.caption-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2ch;
+  width: var(--content-width);
+  margin: 8px 0 0;
+}
+.caption-row .caption {
+  width: auto;
+  margin: 0;
+}
+.video-toggle {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--mono);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--rule);
+  cursor: pointer;
+}
+.video-toggle:hover,
+.video-toggle:focus-visible {
+  color: var(--ink);
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2ch;
+}
+.home-intro {
+  width: var(--content-width);
+  margin: 64px 0 0;
+  line-height: 22px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.home-intro p {
+  margin: 0;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-video video {
+    transition: none;
+  }
+}
+
+/* ---------- embedded videos (WORK) ---------- */
+
+/* YouTube thumbnail under the player until the player has drawn itself */
+.frame--video {
+  position: relative;
+}
+.frame--video .frame__thumb {
+  position: absolute;
+  inset: 0;
+}
+.frame--video iframe {
+  position: relative;
+}
+
+/* ---------- image / video captions (WORK) ---------- */
+.media {
+  margin: 0;
+}
+.media__caption {
+  width: var(--content-width);
+  margin: 7px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #666;
+  text-align: left;
+}
+/* video caption on the left, "Watch on YouTube" on the right; wraps on narrow screens */
+.video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2ch;
+}
+.video-meta .text-link {
+  margin-left: auto;
+}
+
 /* ---------- WORK ---------- */
 
 .work .text {
@@ -194,14 +316,16 @@ video {
 .work .gallery {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 36px;
 }
 .work .gallery .frame {
   aspect-ratio: auto;
   background: var(--placeholder);
 }
-.work .gallery .frame img {
+.work .gallery .frame img:not(.frame__thumb) {
   height: auto;
+  /* keeps a 16:9 box before the file arrives; the real ratio once it has loaded */
+  aspect-ratio: auto 16 / 9;
 }
 /* videos keep the 16:9 frame inside the gallery */
 .work .gallery .frame--video {

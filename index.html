@@ -1,9 +1,13 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BOMI KWON 권보미</title>
+  <script>try{document.documentElement.lang=localStorage.getItem("lang")==="ko"?"ko":"en"}catch(e){}</script>
+  <link rel="preload" href="info/works.json" as="fetch" crossorigin>
+  <link rel="preload" href="info/videos.json" as="fetch" crossorigin>
+  <link rel="preload" href="assets/images/home-poster.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
@@ -15,7 +19,12 @@
     <a href="about.html" data-nav="about">ABOUT</a>
     <a href="work.html" data-nav="work">WORK</a>
   </nav>
-  <main id="main" class="main main--home"></main>
+  <main id="main" class="main main--home">
+    <div class="frame home-video">
+      <img src="assets/images/home-poster.webp" alt="We Live by Eating One Another" width="1920" height="1080" fetchpriority="high">
+      <video src="assets/videos/home-preview.mp4" poster="assets/images/home-poster.webp" width="1920" height="1080" muted loop playsinline preload="auto" disableremoteplayback></video>
+    </div>
+  </main>
   <script src="assets/js/site.js"></script>
 </body>
 </html>

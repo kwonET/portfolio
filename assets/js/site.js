@@ -14,9 +14,34 @@
 
   /* ---------- language (KO / EN) ---------- */
   // English texts live in info/en/ with the same file names as the Korean ones in info/.
-  var LANG = "ko";
-  try { if (localStorage.getItem("lang") === "en") LANG = "en"; } catch (e) {}
+  // English is the default; Korean only once a visitor has picked KO (stored in localStorage).
+  var LANG = "en";
+  try { if (localStorage.getItem("lang") === "ko") LANG = "ko"; } catch (e) {}
   document.documentElement.lang = LANG;
+
+  // Short interface texts (longer texts are the .md files in info/ and info/en/).
+  var T = {
+    en: {
+      readMore: ["Read more", "Close"],
+      viewProject: "View project ↗",
+      watchOnYouTube: "Watch on YouTube ↗",
+      play: "Play",
+      pause: "Pause",
+      playLabel: "Play video",
+      pauseLabel: "Pause video",
+      intro: "Making the overlooked perceptible through technology, bodily movement, and audience participation."
+    },
+    ko: {
+      readMore: ["더 보기", "접기"],
+      viewProject: "작품 보기 ↗",
+      watchOnYouTube: "YouTube에서 보기 ↗",
+      play: "재생",
+      pause: "일시정지",
+      playLabel: "영상 재생",
+      pauseLabel: "영상 일시정지",
+      intro: "기술과 신체의 움직임, 관객의 참여를 통해 쉽게 지나치는 대상과 관계를 감각할 수 있도록 한다."
+    }
+  }[LANG];
 
   var langSwitch = el("div", { class: "lang" });
   ["ko", "en"].forEach(function (code, i) {
@@ -92,7 +117,7 @@
     var rest = m[2].trim();
     if (!rest) return [summary];
 
-    var more = LANG === "en" ? ["Read more", "Close"] : ["더 보기", "접기"];
+    var more = T.readMore;
     var label = el("span", { text: more[0] });
     var details = el("details", { class: "more" }, [
       el("summary", null, [label])
@@ -103,8 +128,11 @@
     return [summary, details];
   }
 
+  // eager: the image is in the first screen (not lazy, fetched first).
   function image(file, alt, eager) {
-    var img = el("img", { src: IMAGES + file, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async" });
+    var attrs = { src: IMAGES + file, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async" };
+    if (eager) attrs.fetchpriority = "high";
+    var img = el("img", attrs);
     img.addEventListener("error", function onError() {
       img.removeEventListener("error", onError);
       img.src = IMAGES_FALLBACK + file;
@@ -112,41 +140,90 @@
     return img;
   }
 
-  // Accepts a YouTube / Vimeo link, or a path to a video file (mp4, webm…).
-  // ambient: muted autoplay loop (used on HOME).
-  function videoEmbed(url, title, ambient) {
-    var yt = url.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
-    if (yt) {
-      var params = ambient
-        ? "?autoplay=1&mute=1&loop=1&playlist=" + yt[1] + "&controls=0&playsinline=1&rel=0"
-        : "?rel=0";
-      return el("iframe", {
-        src: "https://www.youtube-nocookie.com/embed/" + yt[1] + params,
-        title: title || "video",
-        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+  function youtubeId(url) {
+    var m = url.match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function externalLink(href, text) {
+    return el("a", { class: "text-link", href: href, target: "_blank", rel: "noopener noreferrer", text: text });
+  }
+
+  // Caption text is left out when it would only repeat the work's title, which is already
+  // in the caption line under the top frame.
+  function captionText(text, work) {
+    return text && text.trim().toLowerCase() !== work.title.toLowerCase() ? text : "";
+  }
+
+  // One image with its own caption: { file, alt, caption } (see loadWorks).
+  function imageFigure(item, work, eager) {
+    var text = captionText(item.caption, work);
+    return el("figure", { class: "media" }, [
+      el("div", { class: "frame" }, [image(item.file, item.alt || work.title, eager)]),
+      text ? el("figcaption", { class: "media__caption", text: text }) : null
+    ]);
+  }
+
+  // A video entry is { url, caption } (see loadWorks). Returns a figure: the 16:9 frame and,
+  // under it, the caption on the left and for YouTube a "Watch on YouTube" link on the right.
+  // eager: the video is in the first screen, so it is not lazy-loaded.
+  function videoBlock(video, work, eager) {
+    var label = captionText(video.caption, work);
+    var title = work.title + (label ? " — " + label : "");
+    var loading = eager ? "eager" : "lazy";
+    var frame = el("div", { class: "frame frame--video" });
+    var meta = el("figcaption", { class: "media__caption video-meta" }, [label ? el("span", { text: label }) : null]);
+
+    var id = youtubeId(video.url);
+    var vimeo = video.url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (id) {
+      // Thumbnail sits under the player until the player has drawn itself.
+      frame.appendChild(el("img", {
+        class: "frame__thumb",
+        src: "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg",
+        alt: "",
+        loading: loading,
+        decoding: "async"
+      }));
+      frame.appendChild(el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&playsinline=1",
+        title: title + " (YouTube video)",
+        // No autoplay parameter: playback starts only when the visitor presses play.
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen",
         allowfullscreen: "",
-        loading: "lazy"
-      });
-    }
-    var vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    if (vimeo) {
-      return el("iframe", {
+        referrerpolicy: "strict-origin-when-cross-origin",
+        loading: loading
+      }));
+      meta.appendChild(externalLink("https://www.youtube.com/watch?v=" + id, T.watchOnYouTube));
+    } else if (vimeo) {
+      frame.appendChild(el("iframe", {
         src: "https://player.vimeo.com/video/" + vimeo[1],
-        title: title || "video",
-        allow: "autoplay; fullscreen; picture-in-picture",
+        title: title + " (Vimeo video)",
+        allow: "fullscreen; picture-in-picture",
         allowfullscreen: "",
-        loading: "lazy"
-      });
+        loading: loading
+      }));
+    } else {
+      frame.appendChild(el("video", { src: video.url, controls: "", playsinline: "", preload: "metadata", "aria-label": title }));
     }
-    return el("video", { src: url, controls: "", playsinline: "", preload: "metadata" });
+    return el("figure", { class: "media media--video" }, [frame, meta.childNodes.length ? meta : null]);
   }
 
   function caption(work) {
     return work.title + ", " + work.media.join(" / ") + ", " + work.year;
   }
 
-  // works.json + videos.json → each work gets a `videos` list; featured gets `video`.
-  // In videos.json a work's entry may be a single link or a list of links.
+  // A text in the current language: either a plain string or { "en": …, "ko": … }.
+  function local(value) {
+    if (!value) return "";
+    return typeof value === "string" ? value : value[LANG] || value.en || "";
+  }
+
+  // works.json + videos.json → each work gets a `videos` list of { url, caption } and an
+  // `images` list of { file, alt, caption }. In works.json an image is a file name or
+  // { "file": …, "caption": { "en": …, "ko": … }, "alt": { "en": …, "ko": … } }.
+  // In videos.json a work's entry may be a single link or a list; each item is a link or
+  // { "url": …, "caption": { "en": …, "ko": … } }.
   function loadWorks() {
     var vids = getJSON(INFO + "videos.json").catch(function (err) {
       console.warn(err);
@@ -156,7 +233,14 @@
       var data = r[0], v = r[1] || {}, byWork = v.works || {};
       data.works.forEach(function (w) {
         var list = byWork[w.id];
-        w.videos = (Array.isArray(list) ? list : list ? [list] : []).filter(Boolean);
+        w.videos = (Array.isArray(list) ? list : list ? [list] : []).filter(Boolean).map(function (item) {
+          if (typeof item === "string") return { url: item, caption: "" };
+          return { url: item.url, caption: local(item.caption) };
+        }).filter(function (item) { return item.url; });
+        w.images = (w.images || []).filter(Boolean).map(function (item) {
+          if (typeof item === "string") return { file: item, alt: "", caption: "" };
+          return { file: item.file, alt: local(item.alt), caption: local(item.caption) };
+        }).filter(function (item) { return item.file; });
       });
       data.featured = data.featured || {};
       data.featured.video = v.featured || null;
@@ -168,19 +252,18 @@
     return work.videos || [];
   }
 
-  // Top frame: first video when there is one, otherwise the first image.
-  function heroFrame(work, video, ambient) {
-    var src = video || videos(work)[0];
-    if (src) return el("div", { class: "frame" }, [videoEmbed(src, work.title, ambient)]);
-    if (work.images && work.images.length) {
-      return el("div", { class: "frame" }, [image(work.images[0], work.title, true)]);
-    }
+  // Top of a work: its first video or else its first image, each with its own caption.
+  function hero(work) {
+    var first = videos(work)[0];
+    if (first) return videoBlock(first, work, true);
+    if (work.images.length) return imageFigure(work.images[0], work, true);
     return el("div", { class: "frame" });
   }
 
   function credits(work) {
+    // The artist's own roles on one "Role" row; collaborators keep their own role names.
     var rows = [];
-    (work.myRoles || []).forEach(function (role) { rows.push([role, "Bomi Kwon"]); });
+    if (work.myRoles && work.myRoles.length) rows.push(["Role", work.myRoles.join(", ")]);
     (work.collaborators || []).forEach(function (c) { if (c.name) rows.push([c.role, c.name]); });
     if (work.format && work.format.duration) rows.push(["Duration", work.format.duration]);
     return el("dl", { class: "credits" }, rows.map(function (r) {
@@ -198,20 +281,106 @@
 
   /* ---------- pages ---------- */
 
+  // HOME video (markup in index.html): the poster image stays in view until the video has
+  // actually drawn a frame. Autoplay is skipped for prefers-reduced-motion; if autoplay is
+  // refused or the file fails, the poster stays and the Play button starts it by hand.
+  // Returns the Play / Pause button, or null if the page has no such video.
+  function homeVideo(onError) {
+    var frame = document.querySelector(".home-video");
+    var video = frame && frame.querySelector("video");
+    if (!video) return null;
+
+    var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var button = el("button", { type: "button", class: "video-toggle" });
+    var failed = false;
+
+    function update() {
+      // After a load error `paused` can stay false, so a failed video counts as not playing.
+      var playing = !failed && !video.paused && !video.ended;
+      button.textContent = playing ? T.pause : T.play;
+      button.setAttribute("aria-label", playing ? T.pauseLabel : T.playLabel);
+    }
+
+    function reveal() { frame.classList.add("is-playing"); }
+
+    function play() {
+      var p = video.play();
+      if (p && p.catch) {
+        p.catch(function (err) {
+          // NotAllowedError: autoplay blocked (e.g. iOS Low Power Mode). Poster stays.
+          if (err && err.name !== "AbortError") console.info("home video:", err.name || err);
+          update();
+        });
+      }
+    }
+
+    video.muted = true; // required for autoplay; set in JS too in case the attribute is lost
+
+    video.addEventListener("playing", function () {
+      // Show the video only once a frame is really painted, so the swap has no blank moment.
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(reveal);
+      else reveal();
+      update();
+    });
+    video.addEventListener("pause", update);
+    function onFail() {
+      failed = true;
+      frame.classList.remove("is-playing");
+      console.warn("home video failed to load:", video.getAttribute("src"));
+      update();
+      if (onError) onError();
+    }
+    video.addEventListener("error", onFail);
+
+    button.addEventListener("click", function () {
+      if (failed || video.paused || video.ended) {
+        if (failed) { failed = false; video.load(); } // try the file again
+        play();
+      } else {
+        video.pause();
+      }
+    });
+
+    if (video.error) {
+      // failed before this script ran
+      setTimeout(onFail);
+    } else if (!reduceMotion) {
+      video.autoplay = true;
+      play();
+    }
+    update();
+    return button;
+  }
+
   function renderHome() {
+    var fallback = el("span", { class: "video-fallback" });
+    var toggle = homeVideo(function () { fallback.hidden = false; });
+    fallback.hidden = true;
+
     loadWorks().then(function (data) {
       var featured = data.featured || {};
       var work = data.works.filter(function (w) { return w.id === featured.workId; })[0] || data.works[0];
-      main.appendChild(el("a", { href: "work.html#" + work.id, "aria-label": work.title }, [
-        heroFrame(work, featured.video, true)
+      var frame = document.querySelector(".home-video");
+      if (frame) frame.querySelector("video").setAttribute("aria-label", work.title);
+
+      // If the local video cannot play, offer the featured YouTube video instead.
+      var ytId = featured.video && youtubeId(featured.video);
+      if (ytId) fallback.appendChild(externalLink("https://www.youtube.com/watch?v=" + ytId, T.watchOnYouTube));
+
+      // Everything below the video is added at once, so nothing already on screen moves.
+      main.appendChild(el("div", { class: "caption-row" }, [
+        el("p", { class: "caption", text: caption(work) }),
+        toggle
       ]));
-      // A playable video should not be wrapped in a link.
-      if (featured.video || videos(work).length) {
-        var link = main.firstChild;
-        main.replaceChild(link.firstChild, link);
-      }
-      main.appendChild(el("p", { class: "caption", text: caption(work) }));
-    }).catch(fail);
+      main.appendChild(el("p", { class: "caption home-links" }, [
+        el("a", { class: "text-link", href: "work.html#" + work.id, text: T.viewProject }),
+        ytId ? fallback : null
+      ]));
+      main.appendChild(el("div", { class: "text home-intro" }, [el("p", { text: T.intro })]));
+    }).catch(function (err) {
+      if (toggle) main.appendChild(el("div", { class: "caption-row" }, [el("p", { class: "caption" }), toggle]));
+      fail(err);
+    });
   }
 
   // WORK: titles appear under the WORK menu; one work is shown at a time (work.html#<id>).
@@ -241,13 +410,13 @@
           var vids = videos(work);
           var rest = vids.length ? work.images : work.images.slice(1);
           main.replaceChildren(el("article", { class: "work", id: "work-" + work.id }, [
-            heroFrame(work),
+            hero(work),
             el("p", { class: "caption", text: caption(work) }),
             el("div", { class: "text" }, workText(md).concat([credits(work)])),
             el("div", { class: "gallery" }, vids.slice(1).map(function (v) {
-              return el("div", { class: "frame frame--video" }, [videoEmbed(v, work.title)]);
-            }).concat(rest.map(function (f) {
-              return el("div", { class: "frame" }, [image(f, work.title)]);
+              return videoBlock(v, work);
+            }).concat(rest.map(function (item) {
+              return imageFigure(item, work);
             })))
           ]));
           window.scrollTo(0, 0);
