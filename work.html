@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BOMI KWON 권보미</title>
-  <script>try{document.documentElement.lang=localStorage.getItem("lang")==="ko"?"ko":"en"}catch(e){}</script>
+  <script>try{localStorage.removeItem("lang");document.documentElement.lang=sessionStorage.getItem("lang")==="ko"?"ko":"en"}catch(e){}</script>
   <link rel="preload" href="info/works.json" as="fetch" crossorigin>
   <link rel="preload" href="info/videos.json" as="fetch" crossorigin>
   <link rel="preconnect" href="https://www.youtube-nocookie.com">

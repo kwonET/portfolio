@@ -14,9 +14,13 @@
 
   /* ---------- language (KO / EN) ---------- */
   // English texts live in info/en/ with the same file names as the Korean ones in info/.
-  // English is the default; Korean only once a visitor has picked KO (stored in localStorage).
+  // English is the default on every new visit; a KO / EN choice lasts for this visit only
+  // (sessionStorage). An older choice kept in localStorage is cleared so it cannot stick.
   var LANG = "en";
-  try { if (localStorage.getItem("lang") === "ko") LANG = "ko"; } catch (e) {}
+  try {
+    localStorage.removeItem("lang");
+    if (sessionStorage.getItem("lang") === "ko") LANG = "ko";
+  } catch (e) {}
   document.documentElement.lang = LANG;
 
   // Short interface texts (longer texts are the .md files in info/ and info/en/).
@@ -78,7 +82,7 @@
     });
     btn.addEventListener("click", function () {
       if (code === LANG) return;
-      try { localStorage.setItem("lang", code); } catch (e) {}
+      try { sessionStorage.setItem("lang", code); } catch (e) {}
       location.reload();
     });
     langSwitch.appendChild(btn);
