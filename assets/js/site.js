@@ -29,6 +29,17 @@
       pause: "Pause",
       playLabel: "Play video",
       pauseLabel: "Pause video",
+      artistNote: "Artist's Note",
+      myRole: "My Role",
+      credits: "Credits",
+      director: "Director",
+      duration: "Duration",
+      sections: "Sections",
+      enlarge: "Enlarge image",
+      lightbox: "Image viewer",
+      prev: "Previous image",
+      next: "Next image",
+      close: "Close",
       intro: "Making the overlooked perceptible through technology, bodily movement, and audience participation."
     },
     ko: {
@@ -39,6 +50,17 @@
       pause: "일시정지",
       playLabel: "영상 재생",
       pauseLabel: "영상 일시정지",
+      artistNote: "작가 노트",
+      myRole: "역할",
+      credits: "크레딧",
+      director: "Director",
+      duration: "Duration",
+      sections: "섹션",
+      enlarge: "이미지 크게 보기",
+      lightbox: "이미지 보기",
+      prev: "이전 이미지",
+      next: "다음 이미지",
+      close: "닫기",
       intro: "기술과 신체의 움직임, 관객의 참여를 통해 쉽게 지나치는 대상과 관계를 감각할 수 있도록 한다."
     }
   }[LANG];
@@ -129,9 +151,11 @@
   }
 
   // eager: the image is in the first screen (not lazy, fetched first).
-  function image(file, alt, eager) {
+  // size: optional { width, height } of the file, so the box has its real ratio before it loads.
+  function image(file, alt, eager, size) {
     var attrs = { src: IMAGES + file, alt: alt || "", loading: eager ? "eager" : "lazy", decoding: "async" };
     if (eager) attrs.fetchpriority = "high";
+    if (size && size.width && size.height) { attrs.width = size.width; attrs.height = size.height; }
     var img = el("img", attrs);
     img.addEventListener("error", function onError() {
       img.removeEventListener("error", onError);
@@ -239,7 +263,7 @@
         }).filter(function (item) { return item.url; });
         w.images = (w.images || []).filter(Boolean).map(function (item) {
           if (typeof item === "string") return { file: item, alt: "", caption: "" };
-          return { file: item.file, alt: local(item.alt), caption: local(item.caption) };
+          return { file: item.file, alt: local(item.alt), caption: local(item.caption), width: item.width, height: item.height };
         }).filter(function (item) { return item.file; });
       });
       data.featured = data.featured || {};
@@ -270,6 +294,257 @@
       return el("div", null, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
     }));
   }
+
+  /* ---------- sectioned work pages ---------- */
+  // A work with "layout": "sections" and a "sections" list in works.json is shown as numbered
+  // sections instead of hero + text + gallery. Each section is { id, title, nav?, blocks }; a
+  // block is one of
+  //   { type: "video", url }          a video from videos.json (same URL)
+  //   { type: "image", file }         one full-width image from the work's images
+  //   { type: "images", files, cols, colsMobile, newRow? }   a grid; images open in the lightbox;
+  //                                   newRow: indexes of images that start a new row (left column)
+  //   { type: "text", key }           a "## key" block of the work's description file
+  //   { type: "note", key }           the same, folded under "Artist's Note"
+  //   { type: "caption" } | { type: "role" } | { type: "credits", artist }
+  // "gap": "s" | "m" puts a block closer to the one before it (default: a new group).
+  // The description file is split into blocks by lines of the form "## key".
+
+  function textBlocks(md) {
+    var out = {}, key = null, buf = [];
+    function flush() { if (key && buf.join("").trim()) out[key] = buf.join("\n"); }
+    md.split("\n").forEach(function (line) {
+      var m = line.match(/^\s*##\s+([\w-]+)\s*$/);
+      if (m) { flush(); key = m[1]; buf = []; }
+      else buf.push(line);
+    });
+    flush();
+    return out;
+  }
+
+  function findImage(work, file) {
+    return work.images.filter(function (i) { return i.file === file; })[0];
+  }
+
+  // One image (no title-dedupe of the caption: every image here has its own caption).
+  // zoom: a button around the image that opens the lightbox.
+  function sectionFigure(item, work, zoom) {
+    var img = image(item.file, item.alt || work.title, false, item);
+    var frame = zoom
+      ? el("button", { type: "button", class: "frame ws-zoom", "aria-label": T.enlarge + (item.caption ? ": " + item.caption : "") }, [img])
+      : el("div", { class: "frame" }, [img]);
+    if (zoom) frame.addEventListener("click", zoom);
+    return el("figure", { class: "media ws-media" }, [
+      frame,
+      item.caption ? el("figcaption", { class: "media__caption", text: item.caption }) : null
+    ]);
+  }
+
+  function textDiv(text, cls) {
+    return el("div", { class: "text ws-text" + (cls ? " " + cls : "") }, paragraphs(text));
+  }
+
+  function definitionList(rows) {
+    return el("dl", { class: "credits" }, rows.map(function (r) {
+      return el("div", null, [el("dt", { text: r[0] }), el("dd", { text: r[1] })]);
+    }));
+  }
+
+  function sectionBlock(b, work, texts) {
+    switch (b.type) {
+      case "video": {
+        var v = videos(work).filter(function (x) { return youtubeId(x.url) && youtubeId(x.url) === youtubeId(b.url) || x.url === b.url; })[0];
+        return v ? videoBlock(v, work, b.eager) : null;
+      }
+      case "caption":
+        return el("p", { class: "caption", text: caption(work) });
+      case "text":
+        return texts[b.key] ? textDiv(texts[b.key]) : null;
+      case "note": {
+        if (!texts[b.key]) return null;
+        return el("details", { class: "ws-note text ws-text" }, [
+          el("summary", null, [el("span", { text: T.artistNote }), el("span", { class: "ws-note__sign", "aria-hidden": "true" })]),
+          el("div", { class: "ws-note__body" }, paragraphs(texts[b.key]))
+        ]);
+      }
+      case "role":
+        if (!work.myRoles || !work.myRoles.length) return null;
+        return el("div", { class: "text ws-text" }, [definitionList([[T.myRole, work.myRoles.join(", ")]])]);
+      case "credits": {
+        var rows = [];
+        (work.myRoles || []).forEach(function (r) { if (b.artist) rows.push([r, local(b.artist)]); });
+        (work.collaborators || []).forEach(function (c) { if (c.name) rows.push([c.role, c.name]); });
+        if (work.format && work.format.duration) rows.push([T.duration, work.format.duration]);
+        return el("div", { class: "text ws-text" }, [el("h3", { class: "ws-label", text: T.credits }), definitionList(rows)]);
+      }
+      case "image": {
+        var item = findImage(work, b.file);
+        return item ? sectionFigure(item, work) : null;
+      }
+      case "images": {
+        var items = (b.files || []).map(function (f) { return findImage(work, f); }).filter(Boolean);
+        var grid = el("div", { class: "ws-grid" }, items.map(function (item, i) {
+          var fig = sectionFigure(item, work, function (e) { lightbox.open(items, i, e.currentTarget); });
+          if ((b.newRow || []).indexOf(i) > -1) fig.classList.add("ws-grid__new-row");
+          return fig;
+        }));
+        grid.style.setProperty("--cols", b.cols || 2);
+        grid.style.setProperty("--cols-m", b.colsMobile || 1);
+        return grid;
+      }
+    }
+    return null;
+  }
+
+  // Returns the <article>; `sections` on it lists { id, el } for the section menu.
+  function sectionedWork(work, md) {
+    var texts = textBlocks(md);
+    var used = {};
+    var list = work.sections.map(function (s, i) {
+      var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+      var body = el("div", { class: "ws-body" }, s.blocks.map(function (b) {
+        (b.files || [b.file]).forEach(function (f) { if (f) used[f] = 1; });
+        if (b.url) used[youtubeId(b.url) || b.url] = 1;
+        var node = sectionBlock(b, work, texts);
+        if (node && b.gap) node.classList.add("gap-" + b.gap);
+        return node;
+      }));
+      var section = el("section", { class: "ws-section", id: work.id + "-" + s.id, "aria-labelledby": work.id + "-" + s.id + "-title", tabindex: "-1" }, [
+        el("h2", { class: "text ws-heading", id: work.id + "-" + s.id + "-title" }, [
+          el("span", { class: "num", text: num + " /" }),
+          el("span", { text: local(s.title) })
+        ]),
+        body
+      ]);
+      return { id: s.id, num: num, label: local(s.nav || s.title), el: section };
+    });
+
+    // Anything in works.json / videos.json that no section places is reported, not dropped silently.
+    work.images.forEach(function (i) { if (!used[i.file]) console.warn("not placed in a section:", i.file); });
+    videos(work).forEach(function (v) { if (!used[youtubeId(v.url) || v.url]) console.warn("not placed in a section:", v.url); });
+
+    var article = el("article", { class: "work work--sections", id: "work-" + work.id }, list.map(function (s) { return s.el; }));
+    article.sections = list;
+    return article;
+  }
+
+  // Section menu under the work's title in the left navigation; highlights the section in view.
+  // Undoes the current section menu (observer, scroll listener, list); set by sectionMenu.
+  var clearSectionMenu = function () {};
+  function sectionMenu(work, li, sections) {
+    clearSectionMenu();
+    var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var links = {};
+    var menu = el("ol", { class: "nav__sections", "aria-label": T.sections }, sections.map(function (s) {
+      // href is the work's own hash, so the link never changes the route
+      var a = el("a", { href: "#" + work.id, "data-section": s.id }, [
+        el("span", { class: "num", text: s.num }), document.createTextNode(" " + s.label)
+      ]);
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        s.el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        s.el.focus({ preventScroll: true });
+        setCurrent(s.id);
+      });
+      links[s.id] = a;
+      return el("li", null, [a]);
+    }));
+    li.appendChild(menu);
+
+    function setCurrent(id) {
+      Object.keys(links).forEach(function (k) {
+        links[k].classList.toggle("is-current", k === id);
+        if (k === id) links[k].setAttribute("aria-current", "true");
+        else links[k].removeAttribute("aria-current");
+      });
+    }
+    setCurrent(sections[0].id);
+
+    // The current section is the one crossing a line 35% down the window; at the very
+    // bottom of the page it is the last one.
+    var observer = null;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) setCurrent(en.target.id.slice(work.id.length + 1));
+        });
+      }, { rootMargin: "-35% 0px -64% 0px" });
+      sections.forEach(function (s) { observer.observe(s.el); });
+    }
+    function atBottom() {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        setCurrent(sections[sections.length - 1].id);
+      }
+    }
+    window.addEventListener("scroll", atBottom, { passive: true });
+    clearSectionMenu = function () {
+      if (observer) observer.disconnect();
+      window.removeEventListener("scroll", atBottom);
+      menu.remove();
+      clearSectionMenu = function () {};
+    };
+  }
+
+  /* ---------- lightbox (image grids) ---------- */
+  // A modal <dialog>: arrows / ← → keys / swipe move within the same grid; Esc, the close
+  // button or a click outside the image close it; focus returns to the image that opened it.
+  var lightbox = (function () {
+    var dlg, stage, cap, prevBtn, nextBtn, items = [], index = 0, opener = null, touchX = null;
+
+    function build() {
+      prevBtn = el("button", { type: "button", class: "lightbox__btn lightbox__prev", "aria-label": T.prev, text: "←" });
+      nextBtn = el("button", { type: "button", class: "lightbox__btn lightbox__next", "aria-label": T.next, text: "→" });
+      var closeBtn = el("button", { type: "button", class: "lightbox__btn lightbox__close", text: T.close });
+      stage = el("div", { class: "lightbox__stage" });
+      cap = el("p", { class: "lightbox__caption", "aria-live": "polite" });
+      dlg = el("dialog", { class: "lightbox", "aria-label": T.lightbox }, [closeBtn, stage, cap, prevBtn, nextBtn]);
+
+      prevBtn.addEventListener("click", function () { go(-1); });
+      nextBtn.addEventListener("click", function () { go(1); });
+      closeBtn.addEventListener("click", close);
+      dlg.addEventListener("click", function (e) {
+        if (e.target === dlg || e.target === stage) close();
+      });
+      dlg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      });
+      dlg.addEventListener("close", function () {
+        document.documentElement.classList.remove("has-lightbox");
+        if (opener) opener.focus({ preventScroll: true });
+      });
+      dlg.addEventListener("touchstart", function (e) {
+        touchX = e.touches.length === 1 ? e.touches[0].clientX : null;
+      }, { passive: true });
+      dlg.addEventListener("touchend", function (e) {
+        if (touchX === null) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+      });
+      document.body.appendChild(dlg);
+    }
+
+    function show(i) {
+      index = (i + items.length) % items.length;
+      var item = items[index];
+      stage.replaceChildren(image(item.file, item.alt, true, item));
+      cap.textContent = (item.caption ? item.caption + "  " : "") + (items.length > 1 ? (index + 1) + " / " + items.length : "");
+    }
+    function go(step) { if (items.length > 1) show(index + step); }
+
+    function open(list, i, from) {
+      if (!dlg) build();
+      items = list;
+      opener = from || null;
+      prevBtn.hidden = nextBtn.hidden = list.length < 2;
+      show(i);
+      document.documentElement.classList.add("has-lightbox");
+      dlg.showModal();
+    }
+    function close() { if (dlg && dlg.open) dlg.close(); }
+
+    return { open: open, close: close };
+  })();
 
   function fail(err) {
     console.error(err);
@@ -405,7 +680,17 @@
           ? getLocalText(work.description).catch(function () { return ""; })
           : Promise.resolve(""));
 
+        clearSectionMenu();
+
         load.then(function (md) {
+          if (work.layout === "sections" && work.sections && work.sections.length) {
+            var article = sectionedWork(work, md);
+            main.replaceChildren(article);
+            var li = list.querySelector('[data-work="' + work.id + '"]').parentNode;
+            sectionMenu(work, li, article.sections);
+            window.scrollTo(0, 0);
+            return;
+          }
           // Gallery = remaining videos, then every image not already shown in the top frame.
           var vids = videos(work);
           var rest = vids.length ? work.images : work.images.slice(1);
