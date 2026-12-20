@@ -1,19 +1,75 @@
 /* ---------- base ---------- */
 :root {
-  --ink: #000;
-  --muted: #111;
-  --rule: #6b6b6b;
-  --placeholder: #d9d9d9;
-  --bg: #fff;
+  /* type */
+  --font-primary:
+    "Helvetica Neue", Helvetica, Arial, "Pretendard", "Apple SD Gothic Neo",
+    sans-serif;
+  /* sizes grow with the window: min up to ~1760px, max from ~2000px */
+  --font-size-base: clamp(14px, 0.8vw, 16px);
+  --font-size-caption: clamp(12px, 0.66vw, 13px);
+  --font-size-subnav: clamp(12px, 0.66vw, 13px);
+  --font-size-index: 12px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --line-height-base: 1.35; /* menus, headings, short lines */
+  --line-height-text: 1.4; /* paragraphs */
+  --line-height-caption: 1.35;
+  --line-height-ko: 1.6;
+  --letter-spacing-base: normal;
+  --letter-spacing-ko: -0.01em;
 
-  --sans:
-    "Helvetica Neue", "HelveticaNeue-Light", Helvetica, Arial,
-    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  --mono: "Roboto Mono", "Noto Sans KR", ui-monospace, Menlo, monospace;
+  /* text measure (independent of image / video width) */
+  --measure-en: 70ch;
+  --measure-ko: 42em;
+  --paragraph-gap: 20px;
+
+  /* colour */
+  --color-text: #000000;
+  --color-secondary: #444444;
+  --color-background: #ffffff;
+  --placeholder: #d9d9d9;
+
+  /* navigation */
+  --page-padding: 24px;
+  --nav-font-size: var(--font-size-base);
+  --nav-group-gap: 1.35em;
+
+  /* WORK index grid */
+  --grid-top: 20vh;
+  --grid-column-gap: 40px;
+  --grid-row-gap: 64px;
+  --thumbnail-max-width: 320px;
+  --thumbnail-ratio: 3 / 2; /* the box each image sits in, bottom-left; images are never cropped */
+  --grid-inset: 180px; /* room kept free on both sides so the centred grid clears the menu */
+  --caption-gap: 8px;
+  --caption-font-size: var(--font-size-caption);
+  --grid-title-size: clamp(13px, 0.7vw, 14px);
+  --grid-meta-size: clamp(12px, 0.65vw, 13px);
+  --index-font-size: var(--font-size-index);
+
+  /* spacing on work pages */
+  --info-to-text: 24px; /* title / metadata → description */
+  --text-to-media: 28px; /* description → its images */
+  --heading-to-text: 24px; /* section heading → first block */
+  --section-gap: 72px;
+
+  /* line-height / letter-spacing in use: switched for Korean below */
+  --lh: var(--line-height-base);
+  --lh-text: var(--line-height-text);
+  --lh-caption: var(--line-height-caption);
+  --ls: var(--letter-spacing-base);
+  --measure: var(--measure-en);
 
   /* layout measured from the 1280px reference */
   --content-left: 21.7vw; /* 278px @1280, shared by HOME / WORK / ABOUT */
   --content-width: min(55.94vw, 1100px); /* 716px @1280 */
+}
+html:lang(ko) {
+  --lh: var(--line-height-ko);
+  --lh-text: var(--line-height-ko);
+  --lh-caption: var(--line-height-ko);
+  --ls: var(--letter-spacing-ko);
+  --measure: var(--measure-ko);
 }
 
 * {
@@ -26,10 +82,32 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--lh);
+  letter-spacing: var(--ls);
   -webkit-font-smoothing: antialiased;
+}
+button,
+input,
+summary {
+  font: inherit;
+}
+/* set on every element, so an em value follows that element's own size */
+:where(body *) {
+  letter-spacing: var(--ls);
+}
+
+/* keyboard focus only: no ring left behind after a mouse click */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 1px solid var(--color-text);
+  outline-offset: 2px;
 }
 
 a {
@@ -44,59 +122,71 @@ video {
 }
 
 /* ---------- navigation ---------- */
+/* Bomi Kwon 권보미 / About, Work / (works on a work page) / KO / EN — groups 19px apart */
 .nav {
   position: fixed;
-  top: 0;
-  left: 0;
+  top: var(--page-padding);
+  left: var(--page-padding);
   z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 18px;
   /* keep clear of the content column */
-  max-width: calc(var(--content-left) - 24px);
-  padding: 52px 0 0 49px;
-  font-size: 14px;
-  font-weight: 300;
-  line-height: 18px;
+  max-width: calc(var(--content-left) - var(--page-padding) - 24px);
+  padding: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--nav-font-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--lh);
 }
 .nav a {
   width: max-content;
   max-width: 100%;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
 }
 .nav a:hover,
 .nav a.is-active {
-  font-weight: 500;
+  text-decoration-line: underline;
 }
-.nav .ko {
-  font-weight: 300;
+.nav > [data-nav="home"] {
+  margin-bottom: var(--nav-group-gap);
+}
+/* the name is the site title: underlined on hover only, also on the home page */
+.nav > [data-nav="home"].is-active:not(:hover) {
+  text-decoration-line: none;
 }
 
 /* KO / EN switch */
 .lang {
   display: flex;
   gap: 4px;
+  margin-top: var(--nav-group-gap);
 }
 .lang button {
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
   cursor: pointer;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
 }
 .lang button:hover,
 .lang button.is-active {
-  font-weight: 500;
+  text-decoration-line: underline;
 }
 
-/* work titles under WORK */
+/* work titles under Work: only on a work's own page */
 .nav__works {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: -6px 0 0;
-  padding: 0 0 0 14px;
+  margin: var(--nav-group-gap) 0 0;
+  padding: 0;
   list-style: none;
+}
+.nav__works[hidden] {
+  display: none;
 }
 .nav__works a {
   width: auto;
@@ -125,11 +215,11 @@ video {
 
 .caption,
 .text {
-  font-family: var(--mono);
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--muted);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--lh);
+  color: var(--color-text);
 }
 
 .caption {
@@ -139,13 +229,13 @@ video {
 
 /* small text links, styled like the "Read more" toggle */
 .text-link {
-  color: var(--rule);
+  color: var(--color-secondary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .text-link:hover,
 .text-link:focus-visible {
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 /* ---------- HOME ---------- */
@@ -185,16 +275,16 @@ video {
   padding: 0;
   border: 0;
   background: none;
-  font-family: var(--mono);
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--rule);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--lh);
+  color: var(--color-secondary);
   cursor: pointer;
 }
 .video-toggle:hover,
 .video-toggle:focus-visible {
-  color: var(--ink);
+  color: var(--color-text);
 }
 
 .home-links {
@@ -204,14 +294,15 @@ video {
 }
 .home-intro {
   width: var(--content-width);
+  max-width: var(--measure);
   margin: 64px 0 0;
-  line-height: 22px;
+  line-height: var(--lh-text);
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 .home-intro p {
   margin: 0;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -241,11 +332,11 @@ video {
 .media__caption {
   width: var(--content-width);
   margin: 7px 0 0;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #666;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--lh-caption);
+  color: var(--color-secondary);
   text-align: left;
 }
 /* video caption on the left, "Watch on YouTube" on the right; wraps on narrow screens */
@@ -263,25 +354,26 @@ video {
 
 .work .text {
   width: var(--content-width);
-  margin: 96px 0 120px;
-  line-height: 22px;
+  max-width: var(--measure);
+  margin: var(--info-to-text) 0 var(--text-to-media);
+  line-height: var(--lh-text);
   word-break: keep-all;
   overflow-wrap: break-word;
-  text-align: justify;
+  text-align: left;
 }
 .work .text p {
-  margin: 0 0 14px;
-  font-weight: 400;
+  margin: 0 0 var(--paragraph-gap);
+  font-weight: var(--font-weight-regular);
 }
 .work .summary p {
-  margin: 0 0 14px;
+  margin: 0 0 var(--paragraph-gap);
 }
 .work .more > summary {
   display: inline-block;
   margin: 4px 0 18px;
   cursor: pointer;
   list-style: none;
-  color: var(--rule);
+  color: var(--color-secondary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -296,11 +388,11 @@ video {
 }
 .work .more > summary:hover,
 .work .more > summary:focus-visible {
-  color: var(--ink);
+  color: var(--color-text);
 }
 .work .credits {
-  margin: 72px 0 0;
-  line-height: 22px;
+  margin: 32px 0 0;
+  line-height: var(--lh);
 }
 .work .credits div {
   display: flex;
@@ -332,29 +424,110 @@ video {
   aspect-ratio: 16 / 9;
 }
 
+/* ---------- WORK index (work.html without a hash) ---------- */
+/* Small plates in one row: each image keeps its own ratio inside the same box, sitting on
+   the box's bottom-left corner, so every caption starts on the same line. */
+.main--work.is-index {
+  padding: var(--grid-top) var(--grid-inset) 120px;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, var(--thumbnail-max-width)));
+  justify-content: center;
+  gap: var(--grid-row-gap) var(--grid-column-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.work-grid__item {
+  display: block;
+  cursor: pointer;
+}
+.work-grid__thumb {
+  aspect-ratio: var(--thumbnail-ratio);
+}
+.work-grid__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.work-grid__caption {
+  margin: var(--caption-gap) 0 0;
+  font-size: var(--grid-meta-size);
+  line-height: var(--lh-caption);
+}
+.work-grid__caption span {
+  display: block;
+}
+.work-grid__index {
+  margin-bottom: 2px;
+  font-size: var(--index-font-size);
+  font-variant-numeric: tabular-nums;
+}
+.work-grid__title {
+  font-size: var(--grid-title-size);
+  font-weight: var(--font-weight-medium);
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.work-grid__item:hover .work-grid__title,
+.work-grid__item:focus-visible .work-grid__title {
+  text-decoration-line: underline;
+}
+
+/* laptop */
+@media (max-width: 1439px) {
+  :root {
+    --grid-column-gap: 28px;
+  }
+}
+/* tablet: 2 × 2 */
+@media (max-width: 1199px) {
+  :root {
+    --grid-column-gap: 24px;
+    --grid-row-gap: 48px;
+  }
+  .work-grid {
+    --grid-cols: 2;
+  }
+}
+/* mobile: 2 × 2, then 1 column */
+@media (max-width: 767px) {
+  :root {
+    --grid-column-gap: 14px;
+    --grid-row-gap: 32px;
+  }
+}
+@media (max-width: 374px) {
+  .work-grid {
+    --grid-cols: 1;
+  }
+}
+
 /* ---------- WORK: sectioned layout (works.json "layout": "sections") ---------- */
 
 /* section menu under the work's title in the left navigation */
 .nav__sections {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin: 8px 0 2px;
-  padding: 0 0 0 14px;
+  gap: 2px;
+  margin: 4px 0 6px;
+  padding: 0 0 0 12px;
   list-style: none;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: var(--font-size-subnav);
+  line-height: var(--lh);
 }
 .nav__sections a {
   display: block;
-  color: var(--rule);
-  font-weight: 300;
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-regular);
 }
 .nav__sections a:hover,
 .nav__sections a:focus-visible,
 .nav__sections a.is-current {
-  color: var(--ink);
-  font-weight: 300;
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
 }
 .nav__sections .num {
   font-variant-numeric: tabular-nums;
@@ -376,7 +549,7 @@ video {
   outline: none;
 }
 .ws-section + .ws-section {
-  margin-top: 88px;
+  margin-top: var(--section-gap);
 }
 
 /* "01 / Overview ———" : the ABOUT heading with its rule */
@@ -384,24 +557,27 @@ video {
   display: flex;
   align-items: center;
   width: 100%;
-  margin: 0 0 28px;
-  font-weight: 300;
+  max-width: none; /* the rule runs the full width; only paragraphs get a measure */
+  line-height: var(--lh);
+  margin: 0 0 var(--heading-to-text);
+  font-weight: var(--font-weight-regular);
 }
 .ws-heading::after {
   content: "";
   margin-left: 10px;
   flex: 1;
   height: 1px;
-  background: var(--rule);
+  background: var(--color-secondary);
 }
 .ws-heading .num {
-  margin-right: 1ch;
+  margin-right: 0.3em;
 }
 
 .work--sections .ws-text {
-  width: 80%;
+  width: auto;
+  max-width: var(--measure);
   margin: 0;
-  line-height: 22px;
+  line-height: var(--lh-text);
   text-align: left;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -421,15 +597,19 @@ video {
   margin-top: 40px;
 }
 .work--sections .ws-body > .gap-m {
-  margin-top: 22px;
+  margin-top: var(--text-to-media);
 }
 .work--sections .ws-body > .gap-s {
   margin-top: 12px;
 }
+/* title / metadata line → its description: one information group */
+.work--sections .ws-body > .caption + .ws-text {
+  margin-top: var(--info-to-text);
+}
 .ws-label {
   margin: 0 0 8px;
   font: inherit;
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 /* Artist's Note: folded text, "+" / "−" after the label */
@@ -438,7 +618,7 @@ video {
   gap: 1ch;
   cursor: pointer;
   list-style: none;
-  color: var(--rule);
+  color: var(--color-secondary);
 }
 .ws-note > summary::-webkit-details-marker {
   display: none;
@@ -455,7 +635,7 @@ video {
 }
 .ws-note > summary:hover,
 .ws-note > summary:focus-visible {
-  color: var(--ink);
+  color: var(--color-text);
 }
 .ws-note__body {
   margin-top: 14px;
@@ -487,7 +667,7 @@ video {
   cursor: zoom-in;
 }
 .ws-zoom:focus-visible {
-  outline: 1px solid var(--ink);
+  outline: 1px solid var(--color-text);
   outline-offset: 3px;
 }
 
@@ -506,7 +686,7 @@ video {
   padding: 0;
   border: 0;
   background: rgba(255, 255, 255, 0.98);
-  color: var(--ink);
+  color: var(--color-text);
   overscroll-behavior: contain;
 }
 .lightbox[open] {
@@ -534,10 +714,10 @@ video {
 .lightbox__caption {
   margin: 0;
   padding: 10px 72px 20px;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.5;
-  color: #666;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-secondary);
   text-align: center;
   white-space: pre-wrap;
 }
@@ -546,16 +726,16 @@ video {
   padding: 8px;
   border: 0;
   background: none;
-  font-family: var(--mono);
-  font-weight: 300;
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--rule);
+  font-family: var(--font-primary);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-base);
+  line-height: var(--lh);
+  color: var(--color-secondary);
   cursor: pointer;
 }
 .lightbox__btn:hover,
 .lightbox__btn:focus-visible {
-  color: var(--ink);
+  color: var(--color-text);
 }
 .lightbox__close {
   top: 16px;
@@ -565,7 +745,6 @@ video {
 .lightbox__next {
   top: 50%;
   transform: translateY(-50%);
-  font-size: 20px;
 }
 .lightbox__prev {
   left: 16px;
@@ -578,109 +757,99 @@ video {
 }
 
 /* ---------- ABOUT ---------- */
+/* one column, starting where WORK content starts; hierarchy by spacing only */
 .main--about {
-  padding: 200px 89px 120px var(--content-left);
+  --about-text-width: 760px; /* bio, artist statement */
+  --about-cv-width: 1000px; /* education, exhibitions, awards */
+  --about-year-col: 8ch;
+  --about-year-gap: 24px;
+  --about-gap-statement: 48px; /* bio → statement */
+  --about-gap-cv: 64px; /* statement → first CV section */
+  --about-gap-cv-sections: 32px; /* CV section → CV section */
+  --about-gap-contact: 48px; /* last CV section → contact */
+  --about-title-gap: 20px; /* statement title → first paragraph */
+  --about-cv-title-gap: 16px; /* CV title → first entry */
+  --about-cv-row-gap: 7px;
+  padding: 200px 89px 100px var(--content-left);
 }
-
 .about {
-  --marker-col: 108px;
-  position: relative;
-  display: grid;
-  /* text column fills the space up to the diagram, leaving an 80px gutter */
-  grid-template-columns: minmax(0, 1fr) 160px var(--marker-col);
-  column-gap: 0;
-  row-gap: 0;
-  max-width: 1040px;
-  padding: 10px 0 30px;
-}
-
-/* the vertical spine */
-.about::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: calc(var(--marker-col) / 2);
-  width: 1px;
-  background: var(--rule);
-}
-
-/* same type + spacing as the WORK description */
-.about .text {
-  margin: 0;
-  line-height: 22px;
-  font-weight: 400;
+  font-size: var(--font-size-base);
+  line-height: var(--lh-text);
   word-break: keep-all;
+  overflow-wrap: break-word;
 }
-.about .text p {
-  margin: 0 0 14px;
+.about-sec {
+  max-width: var(--about-text-width);
 }
-.about .text p:last-child {
+.about-sec p {
+  margin: 0 0 1em;
+}
+.about-sec p:last-child {
   margin-bottom: 0;
 }
-
-.about__row {
-  display: contents;
-}
-.about__row > .text {
-  grid-column: 1;
-  align-self: start;
-}
-.about__row > .marker {
-  grid-column: 3;
-  align-self: center;
-  justify-self: center;
-  position: relative;
-  z-index: 1;
+/* "## …" headings: same size as the text, medium weight (as work titles in the grid) */
+.about-sec__title {
+  margin: 0 0 var(--about-title-gap);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
 }
 
-.about__intro {
-  padding: 0 0 26px 7px;
+/* spacing between kinds of sections */
+.about-sec + .about-sec {
+  margin-top: var(--about-gap-statement);
 }
-.about__body {
-  padding: 16px 0 20px 28px;
+.about-sec--prose + .about-sec--cv {
+  margin-top: var(--about-gap-cv);
 }
-
-.about__heading {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding-right: calc(var(--marker-col) / 2);
-  font-weight: 300;
+.about-sec--cv + .about-sec--cv {
+  margin-top: var(--about-gap-cv-sections);
 }
-.about__heading::after {
-  content: "";
-  margin-left: 10px;
-  flex: 1;
-  height: 1px;
-  background: var(--rule);
-}
-.about__heading .num {
-  margin-right: 1ch;
+.about-sec--cv + .about-sec--links,
+.about-sec + .about-sec--links {
+  margin-top: var(--about-gap-contact);
 }
 
-/* markers: cell 12×20, drawn as a grid of bordered boxes */
-.marker {
-  --cols: 1;
+/* CV: year | entry, borderless; the year column is the same in every section */
+.about-sec--cv {
+  max-width: var(--about-cv-width);
+}
+.about-sec--cv .about-sec__title {
+  margin-bottom: var(--about-cv-title-gap);
+}
+.cv {
   display: grid;
-  grid-template-columns: repeat(var(--cols), 12px);
-  grid-auto-rows: 20px;
-  background: var(--bg);
-  border-left: 1px solid var(--ink);
-  border-top: 1px solid var(--ink);
+  row-gap: var(--about-cv-row-gap);
+  margin: 0;
 }
-.marker i {
-  border-right: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
-  background: var(--bg);
-  transition: background-color 0.25s;
+.cv__row {
+  display: grid;
+  grid-template-columns: var(--about-year-col) minmax(0, 1fr);
+  column-gap: var(--about-year-gap);
+  align-items: start;
 }
-.marker i.on {
-  background: var(--ink);
+.cv dt {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
-.marker--grid i {
-  cursor: crosshair;
+.cv dd {
+  margin: 0;
+}
+
+/* contact: links one per line */
+.about-sec--links {
+  max-width: none;
+  width: fit-content;
+}
+.about-sec--links p {
+  margin: 0;
+}
+.about-sec--links a {
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.about-sec--links a:hover,
+.about-sec--links a:focus-visible {
+  text-decoration-line: underline;
 }
 
 /* ---------- responsive ---------- */
@@ -708,13 +877,22 @@ video {
     --content-left: 16px;
     --content-width: 100%;
   }
+  :root {
+    --page-padding: 16px;
+  }
   .nav {
     position: static;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 8px 20px;
     max-width: none;
-    padding: 24px 16px 0;
+    padding: 24px var(--page-padding) 0;
+  }
+  .nav > [data-nav="home"] {
+    margin-bottom: 0;
+  }
+  .lang {
+    margin-top: 0;
   }
   .nav__works {
     flex-basis: 100%;
@@ -723,6 +901,9 @@ video {
     gap: 6px 16px;
     margin: 4px 0 0;
     padding: 0;
+  }
+  .main--work.is-index {
+    padding: 40px var(--page-padding) 96px;
   }
   .main--home,
   .main--work {
@@ -739,43 +920,23 @@ video {
   .nav__sections {
     display: none;
   }
-  .ws-section + .ws-section {
-    margin-top: 64px;
-  }
-  .work--sections .ws-heading {
-    margin-bottom: 20px;
+  :root {
+    --section-gap: 64px;
+    --heading-to-text: 20px;
+    --text-to-media: 24px;
   }
   .work--sections .ws-body > * + * {
     margin-top: 32px;
-  }
-  .work--sections .ws-body > .gap-m {
-    margin-top: 18px;
   }
   .work--sections .ws-body > .gap-s {
     margin-top: 12px;
   }
   .work--sections .ws-text {
-    width: 100%;
+    max-width: none;
   }
 
   .main--about {
-    padding: 64px 16px 96px;
-  }
-  .about {
-    grid-template-columns: minmax(0, 1fr) 0 0;
-    padding: 0;
-  }
-  .about::after,
-  .about__row > .marker {
-    display: none;
-  }
-  .about__heading {
-    padding-right: 0;
-  }
-  .about__intro {
-    padding-left: 0;
-  }
-  .about__body {
-    padding-left: 16px;
+    --about-year-gap: 14px;
+    padding: 40px 16px 100px;
   }
 }

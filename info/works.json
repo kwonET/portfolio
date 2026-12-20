@@ -21,65 +21,253 @@
         { "role": "Camera Assistant", "name": "Chae Suhan" }
       ],
       "description": "2026.md",
+      "thumbnail": { "file": "WeLivebyEatingOneAnother_2026_1.jpg" },
+      "gridMedium": { "en": "Interactive Performance", "ko": "인터랙티브 퍼포먼스" },
       "layout": "sections",
       "sections": [
         {
           "id": "overview",
-          "title": {"en": "Overview", "ko": "개요"},
+          "title": { "en": "Overview", "ko": "개요" },
           "blocks": [
-            {"type": "video", "url": "https://youtu.be/hQwS0w2s0vo", "eager": true},
-            {"type": "caption", "gap": "s"},
-            {"type": "text", "key": "overview"},
-            {"type": "note", "key": "note", "gap": "m"},
-            {"type": "role"}
+            {
+              "type": "video",
+              "url": "https://youtu.be/hQwS0w2s0vo",
+              "eager": true
+            },
+            { "type": "caption", "gap": "s" },
+            { "type": "text", "key": "overview" },
+            { "type": "note", "key": "note", "gap": "m" },
+            { "type": "role" }
           ]
         },
         {
           "id": "interaction",
-          "title": {"en": "Audience–Performer Interaction", "ko": "관객–퍼포머 인터랙션"},
-          "nav": {"en": "Interaction", "ko": "인터랙션"},
+          "title": {
+            "en": "Audience–Performer Interaction",
+            "ko": "관객–퍼포머 인터랙션"
+          },
+          "nav": { "en": "Interaction", "ko": "인터랙션" },
           "blocks": [
-            {"type": "text", "key": "interaction"},
-            {"type": "images", "files": ["WeLivebyEatingOneAnother_2026_diagram.png", "WeLivebyEatingOneAnother_2026_audience1.png", "WeLivebyEatingOneAnother_2026_audience2.png"], "cols": 2, "colsMobile": 1, "newRow": [1], "gap": "m"},
-            {"type": "video", "url": "https://youtu.be/DQ9TPYi0XHc"}
+            { "type": "text", "key": "interaction" },
+            {
+              "type": "images",
+              "files": [
+                "WeLivebyEatingOneAnother_2026_diagram.png",
+                "WeLivebyEatingOneAnother_2026_audience1.png",
+                "WeLivebyEatingOneAnother_2026_audience2.png"
+              ],
+              "cols": 2,
+              "colsMobile": 1,
+              "newRow": [1],
+              "gap": "m"
+            },
+            { "type": "video", "url": "https://youtu.be/DQ9TPYi0XHc" }
           ]
         },
         {
           "id": "process",
-          "title": {"en": "Visual and Choreographic Process", "ko": "시각·안무 과정"},
-          "nav": {"en": "Process", "ko": "과정"},
+          "title": {
+            "en": "Visual and Choreographic Process",
+            "ko": "시각·안무 과정"
+          },
+          "nav": { "en": "Process", "ko": "과정" },
           "blocks": [
-            {"type": "text", "key": "process-images"},
-            {"type": "image", "file": "WeLivebyEatingOneAnother_2026_8.png", "gap": "m"},
-            {"type": "text", "key": "process-movement"},
-            {"type": "images", "files": ["WeLivebyEatingOneAnother_2026_9.jpg", "WeLivebyEatingOneAnother_2026_10.jpg", "WeLivebyEatingOneAnother_2026_11.jpg"], "cols": 3, "colsMobile": 1, "gap": "m"}
+            { "type": "text", "key": "process-images" },
+            {
+              "type": "image",
+              "file": "WeLivebyEatingOneAnother_2026_8.png",
+              "gap": "m"
+            },
+            { "type": "text", "key": "process-movement" },
+            {
+              "type": "images",
+              "files": [
+                "WeLivebyEatingOneAnother_2026_9.jpg",
+                "WeLivebyEatingOneAnother_2026_10.jpg",
+                "WeLivebyEatingOneAnother_2026_11.jpg"
+              ],
+              "cols": 3,
+              "colsMobile": 1,
+              "gap": "m"
+            }
           ]
         },
         {
           "id": "documentation",
-          "title": {"en": "Performance Documentation", "ko": "공연 기록"},
-          "nav": {"en": "Documentation", "ko": "기록"},
+          "title": { "en": "Performance Documentation", "ko": "공연 기록" },
+          "nav": { "en": "Documentation", "ko": "기록" },
           "blocks": [
-            {"type": "video", "url": "https://youtu.be/67wEKT40REI"},
-            {"type": "images", "files": ["WeLivebyEatingOneAnother_2026_1.jpg", "WeLivebyEatingOneAnother_2026_2.jpg", "WeLivebyEatingOneAnother_2026_3.jpg", "WeLivebyEatingOneAnother_2026_5.jpg", "WeLivebyEatingOneAnother_2026_6.jpg", "WeLivebyEatingOneAnother_2026_7.jpg"], "cols": 3, "colsMobile": 2, "gap": "m"},
-            {"type": "credits", "artist": "Bomi Kwon"}
+            { "type": "video", "url": "https://youtu.be/67wEKT40REI" },
+            {
+              "type": "images",
+              "files": [
+                "WeLivebyEatingOneAnother_2026_1.jpg",
+                "WeLivebyEatingOneAnother_2026_2.jpg",
+                "WeLivebyEatingOneAnother_2026_3.jpg",
+                "WeLivebyEatingOneAnother_2026_5.jpg",
+                "WeLivebyEatingOneAnother_2026_6.jpg",
+                "WeLivebyEatingOneAnother_2026_7.jpg"
+              ],
+              "cols": 3,
+              "colsMobile": 2,
+              "gap": "m"
+            },
+            { "type": "credits", "artist": "Bomi Kwon" }
           ]
         }
       ],
       "images": [
-        {"file": "WeLivebyEatingOneAnother_2026_1.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 01", "ko": "공연 스틸 01"}, "alt": {"en": "Dancer crouching on a floor of projected white particles on a dark stage", "ko": "어두운 무대에서 흰 입자가 투사된 바닥 위에 웅크린 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_2.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 02", "ko": "공연 스틸 02"}, "alt": {"en": "Dancer over a particle projection on the floor of a red-lit stage", "ko": "붉은 조명의 무대 바닥에 투사된 입자 위의 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_3.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 03", "ko": "공연 스틸 03"}, "alt": {"en": "Dancer kneeling inside a projected outline on a pink-lit stage", "ko": "분홍 조명의 무대에서 투사된 윤곽선 안에 무릎 꿇은 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_5.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 04", "ko": "공연 스틸 04"}, "alt": {"en": "Dancer bending toward the floor on a green-lit stage", "ko": "초록 조명의 무대에서 바닥을 향해 몸을 숙인 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_6.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 05", "ko": "공연 스틸 05"}, "alt": {"en": "Dancer arching backward on a yellow-green stage", "ko": "연둣빛 무대에서 몸을 뒤로 젖힌 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_7.jpg", "width": 3000, "height": 1688, "caption": {"en": "Performance Still 06", "ko": "공연 스틸 06"}, "alt": {"en": "Dancer reaching upward on a blue-lit stage", "ko": "푸른 조명의 무대에서 팔을 위로 뻗은 무용수"}},
-        {"file": "WeLivebyEatingOneAnother_2026_8.png", "width": 4800, "height": 3200, "caption": {"en": "Biological Image Archive / Digital Images", "ko": "생물 이미지 아카이브 / 디지털 이미지"}, "alt": {"en": "Grid of line drawings of biological forms", "ko": "생물 형상을 그린 선 드로잉의 격자 배열"}},
-        {"file": "WeLivebyEatingOneAnother_2026_9.jpg", "width": 3840, "height": 2160, "caption": {"en": "Visual and Choreographic Study 01", "ko": "시각·안무 연구 01"}, "alt": {"en": "Three projected images in red above three stills of the dancer, one for each sequence", "ko": "붉은 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"}},
-        {"file": "WeLivebyEatingOneAnother_2026_10.jpg", "width": 3840, "height": 2160, "caption": {"en": "Visual and Choreographic Study 02", "ko": "시각·안무 연구 02"}, "alt": {"en": "Three projected images in green above three stills of the dancer, one for each sequence", "ko": "초록 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"}},
-        {"file": "WeLivebyEatingOneAnother_2026_11.jpg", "width": 3840, "height": 2160, "caption": {"en": "Visual and Choreographic Study 03", "ko": "시각·안무 연구 03"}, "alt": {"en": "Three projected images in green and yellow above three stills of the dancer, one for each sequence", "ko": "초록·노랑 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"}},
-        {"file": "WeLivebyEatingOneAnother_2026_audience1.png", "width": 3000, "height": 1688, "caption": {"en": "Audience Participation 01 / Mobile Web Interaction", "ko": "관객 참여 01 / 모바일 웹 인터랙션"}, "alt": {"en": "Audience member holding a smartphone, next to a view of the participation web page", "ko": "참여용 웹페이지 화면과 스마트폰을 든 관객"}},
-        {"file": "WeLivebyEatingOneAnother_2026_audience2.png", "width": 3000, "height": 1688, "caption": {"en": "Audience Participation 02 / Mobile Web Interaction", "ko": "관객 참여 02 / 모바일 웹 인터랙션"}, "alt": {"en": "Audience member using the participation web page on a smartphone", "ko": "스마트폰으로 참여용 웹페이지를 사용하는 관객"}},
-        {"file": "WeLivebyEatingOneAnother_2026_diagram.png", "width": 1920, "height": 1080, "caption": {"en": "Audience–Performer Feedback Loop / Interaction Diagram", "ko": "관객–퍼포머 피드백 루프 / 인터랙션 다이어그램"}, "alt": {"en": "Diagram linking stills from the first, second, and third shows to the audience input after each show", "ko": "첫 번째·두 번째·세 번째 공연의 스틸과 각 공연 뒤 관객 입력을 잇는 다이어그램"}}
+        {
+          "file": "WeLivebyEatingOneAnother_2026_1.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 01", "ko": "공연 스틸 01" },
+          "alt": {
+            "en": "Dancer crouching on a floor of projected white particles on a dark stage",
+            "ko": "어두운 무대에서 흰 입자가 투사된 바닥 위에 웅크린 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_2.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 02", "ko": "공연 스틸 02" },
+          "alt": {
+            "en": "Dancer over a particle projection on the floor of a red-lit stage",
+            "ko": "붉은 조명의 무대 바닥에 투사된 입자 위의 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_3.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 03", "ko": "공연 스틸 03" },
+          "alt": {
+            "en": "Dancer kneeling inside a projected outline on a pink-lit stage",
+            "ko": "분홍 조명의 무대에서 투사된 윤곽선 안에 무릎 꿇은 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_5.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 04", "ko": "공연 스틸 04" },
+          "alt": {
+            "en": "Dancer bending toward the floor on a green-lit stage",
+            "ko": "초록 조명의 무대에서 바닥을 향해 몸을 숙인 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_6.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 05", "ko": "공연 스틸 05" },
+          "alt": {
+            "en": "Dancer arching backward on a yellow-green stage",
+            "ko": "연둣빛 무대에서 몸을 뒤로 젖힌 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_7.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": { "en": "Performance Still 06", "ko": "공연 스틸 06" },
+          "alt": {
+            "en": "Dancer reaching upward on a blue-lit stage",
+            "ko": "푸른 조명의 무대에서 팔을 위로 뻗은 무용수"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_8.png",
+          "width": 4800,
+          "height": 3200,
+          "caption": {
+            "en": "Biological Image Archive / Digital Images",
+            "ko": "생물 이미지 아카이브 / 디지털 이미지"
+          },
+          "alt": {
+            "en": "Grid of line drawings of biological forms",
+            "ko": "생물 형상을 그린 선 드로잉의 격자 배열"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_9.jpg",
+          "width": 3840,
+          "height": 2160,
+          "caption": {
+            "en": "Visual and Choreographic Study 01",
+            "ko": "시각·안무 연구 01"
+          },
+          "alt": {
+            "en": "Three projected images in red above three stills of the dancer, one for each sequence",
+            "ko": "붉은 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_10.jpg",
+          "width": 3840,
+          "height": 2160,
+          "caption": {
+            "en": "Visual and Choreographic Study 02",
+            "ko": "시각·안무 연구 02"
+          },
+          "alt": {
+            "en": "Three projected images in green above three stills of the dancer, one for each sequence",
+            "ko": "초록 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_11.jpg",
+          "width": 3840,
+          "height": 2160,
+          "caption": {
+            "en": "Visual and Choreographic Study 03",
+            "ko": "시각·안무 연구 03"
+          },
+          "alt": {
+            "en": "Three projected images in green and yellow above three stills of the dancer, one for each sequence",
+            "ko": "초록·노랑 투사 이미지 세 점과 각 시퀀스의 무용수 스틸 세 점"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_audience1.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Audience Participation 01 / Mobile Web Interaction",
+            "ko": "관객 참여 01 / 모바일 웹 인터랙션"
+          },
+          "alt": {
+            "en": "Audience member holding a smartphone, next to a view of the participation web page",
+            "ko": "참여용 웹페이지 화면과 스마트폰을 든 관객"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_audience2.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Audience Participation 02 / Mobile Web Interaction",
+            "ko": "관객 참여 02 / 모바일 웹 인터랙션"
+          },
+          "alt": {
+            "en": "Audience member using the participation web page on a smartphone",
+            "ko": "스마트폰으로 참여용 웹페이지를 사용하는 관객"
+          }
+        },
+        {
+          "file": "WeLivebyEatingOneAnother_2026_diagram.png",
+          "width": 1920,
+          "height": 1080,
+          "caption": {
+            "en": "Audience–Performer Feedback Loop / Interaction Diagram",
+            "ko": "관객–퍼포머 피드백 루프 / 인터랙션 다이어그램"
+          },
+          "alt": {
+            "en": "Diagram linking stills from the first, second, and third shows to the audience input after each show",
+            "ko": "첫 번째·두 번째·세 번째 공연의 스틸과 각 공연 뒤 관객 입력을 잇는 다이어그램"
+          }
+        }
       ]
     },
     {
@@ -96,15 +284,85 @@
       "myRoles": ["Artist", "Developer"],
       "collaborators": [{ "role": "Co-developer", "name": "Jang Yewon" }],
       "description": "2025.md",
+      "thumbnail": { "file": "Ganpan_2025_8.png" },
+      "gridMedium": { "en": "Web, Risograph", "ko": "웹, 리소그래프" },
       "images": [
-        {"file": "Ganpan_2025_1.jpg", "caption": {"en": "Risograph Zine 01", "ko": "리소그래프 진 01"}, "alt": {"en": "Zine cover filled with colorful fragments of Korean lettering", "ko": "색색의 한글 글자 조각으로 채워진 진 표지"}},
-        {"file": "Ganpan_2025_2.jpg", "caption": {"en": "Risograph Zine 02", "ko": "리소그래프 진 02"}, "alt": {"en": "Open zine spread with a Korean letter collage and a photograph of a shop front", "ko": "한글 글자 콜라주와 가게 외관 사진이 실린 진의 펼친 면"}},
-        {"file": "Ganpan_2025_3.jpg", "caption": {"en": "Risograph Zine 03", "ko": "리소그래프 진 03"}, "alt": {"en": "Open zine spread with a Korean letter collage and a photograph of a shop front", "ko": "한글 글자 콜라주와 가게 외관 사진이 실린 진의 펼친 면"}},
-        {"file": "Ganpan_2025_4.jpg", "caption": {"en": "Risograph Zine 04", "ko": "리소그래프 진 04"}, "alt": {"en": "Open zine spread with a Korean letter collage and a photograph of a shop sign", "ko": "한글 글자 콜라주와 간판 사진이 실린 진의 펼친 면"}},
-        {"file": "Ganpan_2025_5.jpg", "caption": {"en": "Typographic Collage / Digital Art", "ko": "타이포그래픽 콜라주 / 디지털 아트"}, "alt": {"en": "Collected Korean letter images arranged as a cube and as a grid", "ko": "수집한 한글 글자 이미지를 입방체와 격자로 배열한 모습"}},
-        {"file": "Ganpan_2025_6.png", "caption": {"en": "Text Generation / Interactive Web Art", "ko": "텍스트 생성 / 인터랙티브 웹 아트"}, "alt": {"en": "Web page that renders typed text in collected letter images", "ko": "입력한 문구를 수집한 글자 이미지로 보여 주는 웹페이지"}},
-        {"file": "Ganpan_2025_7.png", "caption": {"en": "Letter Archive / Interactive Web Art", "ko": "글자 아카이브 / 인터랙티브 웹 아트"}, "alt": {"en": "Web page showing the photographed source of a clicked letter", "ko": "클릭한 글자의 출처 사진을 보여 주는 웹페이지"}},
-        {"file": "Ganpan_2025_8.png", "caption": {"en": "Publication View / Risograph-Printed Zine, 182 × 257 mm", "ko": "출판물 전경 / 리소그래프 인쇄 진, 182 × 257 mm"}, "alt": {"en": "Zines laid out on a black background", "ko": "검은 배경 위에 펼쳐 놓은 진"}}
+        {
+          "file": "Ganpan_2025_1.jpg",
+          "caption": { "en": "Risograph Zine 01", "ko": "리소그래프 진 01" },
+          "alt": {
+            "en": "Zine cover filled with colorful fragments of Korean lettering",
+            "ko": "색색의 한글 글자 조각으로 채워진 진 표지"
+          }
+        },
+        {
+          "file": "Ganpan_2025_2.jpg",
+          "caption": { "en": "Risograph Zine 02", "ko": "리소그래프 진 02" },
+          "alt": {
+            "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
+            "ko": "한글 글자 콜라주와 가게 외관 사진이 실린 진의 펼친 면"
+          }
+        },
+        {
+          "file": "Ganpan_2025_3.jpg",
+          "caption": { "en": "Risograph Zine 03", "ko": "리소그래프 진 03" },
+          "alt": {
+            "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
+            "ko": "한글 글자 콜라주와 가게 외관 사진이 실린 진의 펼친 면"
+          }
+        },
+        {
+          "file": "Ganpan_2025_4.jpg",
+          "caption": { "en": "Risograph Zine 04", "ko": "리소그래프 진 04" },
+          "alt": {
+            "en": "Open zine spread with a Korean letter collage and a photograph of a shop sign",
+            "ko": "한글 글자 콜라주와 간판 사진이 실린 진의 펼친 면"
+          }
+        },
+        {
+          "file": "Ganpan_2025_5.jpg",
+          "caption": {
+            "en": "Typographic Collage / Digital Art",
+            "ko": "타이포그래픽 콜라주 / 디지털 아트"
+          },
+          "alt": {
+            "en": "Collected Korean letter images arranged as a cube and as a grid",
+            "ko": "수집한 한글 글자 이미지를 입방체와 격자로 배열한 모습"
+          }
+        },
+        {
+          "file": "Ganpan_2025_6.png",
+          "caption": {
+            "en": "Text Generation / Interactive Web Art",
+            "ko": "텍스트 생성 / 인터랙티브 웹 아트"
+          },
+          "alt": {
+            "en": "Web page that renders typed text in collected letter images",
+            "ko": "입력한 문구를 수집한 글자 이미지로 보여 주는 웹페이지"
+          }
+        },
+        {
+          "file": "Ganpan_2025_7.png",
+          "caption": {
+            "en": "Letter Archive / Interactive Web Art",
+            "ko": "글자 아카이브 / 인터랙티브 웹 아트"
+          },
+          "alt": {
+            "en": "Web page showing the photographed source of a clicked letter",
+            "ko": "클릭한 글자의 출처 사진을 보여 주는 웹페이지"
+          }
+        },
+        {
+          "file": "Ganpan_2025_8.png",
+          "caption": {
+            "en": "Publication View / Risograph-Printed Zine, 182 × 257 mm",
+            "ko": "출판물 전경 / 리소그래프 인쇄 진, 182 × 257 mm"
+          },
+          "alt": {
+            "en": "Zines laid out on a black background",
+            "ko": "검은 배경 위에 펼쳐 놓은 진"
+          }
+        }
       ]
     },
     {
@@ -121,10 +379,33 @@
       "myRoles": ["Director"],
       "collaborators": [{ "role": "Dancer", "name": null }],
       "description": "2024.md",
+      "thumbnail": { "file": "DanceintheVirtualTheater_2023_1.jpg" },
+      "gridMedium": { "en": "Interactive Web", "ko": "인터랙티브 웹" },
       "images": [
-        {"file": "DanceintheVirtualTheater_2023_1.jpg", "caption": {"en": "Dance Sequence 01", "ko": "댄스 시퀀스 01"}, "alt": {"en": "Grid of nine stills of a dancer in a gray room", "ko": "회색 공간 속 무용수의 스틸 아홉 장을 배열한 격자"}},
-        {"file": "DanceintheVirtualTheater_2023_2.jpg", "caption": {"en": "Dance Sequence 02", "ko": "댄스 시퀀스 02"}, "alt": {"en": "Three stills of a dancer in a gray room", "ko": "회색 공간 속 무용수의 스틸 세 장"}},
-        {"file": "DanceintheVirtualTheater_2023_3.jpg", "caption": {"en": "Dance Sequence 03", "ko": "댄스 시퀀스 03"}, "alt": {"en": "Grid of stills of a dancer in a gray room", "ko": "회색 공간 속 무용수의 스틸을 배열한 격자"}}
+        {
+          "file": "DanceintheVirtualTheater_2023_1.jpg",
+          "caption": { "en": "Dance Sequence 01", "ko": "댄스 시퀀스 01" },
+          "alt": {
+            "en": "Grid of nine stills of a dancer in a gray room",
+            "ko": "회색 공간 속 무용수의 스틸 아홉 장을 배열한 격자"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2023_2.jpg",
+          "caption": { "en": "Dance Sequence 02", "ko": "댄스 시퀀스 02" },
+          "alt": {
+            "en": "Three stills of a dancer in a gray room",
+            "ko": "회색 공간 속 무용수의 스틸 세 장"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2023_3.jpg",
+          "caption": { "en": "Dance Sequence 03", "ko": "댄스 시퀀스 03" },
+          "alt": {
+            "en": "Grid of stills of a dancer in a gray room",
+            "ko": "회색 공간 속 무용수의 스틸을 배열한 격자"
+          }
+        }
       ]
     },
     {
@@ -145,13 +426,63 @@
         { "role": "Camera Assistant", "name": "Chae Suhan" }
       ],
       "description": "2023.md",
+      "thumbnail": { "file": "TheMovementofConverging_2.jpg" },
+      "gridMedium": { "en": "Dance Film", "ko": "댄스 필름" },
       "images": [
-        {"file": "TheMovementofConverging_1.jpg", "caption": {"en": "Performance Still 01", "ko": "공연 스틸 01"}, "alt": {"en": "Dancer leaning back in front of a projection of circles and lines", "ko": "원과 선이 투사된 벽 앞에서 몸을 뒤로 젖힌 무용수"}},
-        {"file": "TheMovementofConverging_2.jpg", "caption": {"en": "Performance Still 02", "ko": "공연 스틸 02"}, "alt": {"en": "Dancer inside a dome of white particles on a dark stage", "ko": "어두운 무대에서 흰 입자로 이루어진 돔 안의 무용수"}},
-        {"file": "TheMovementofConverging_3.jpg", "caption": {"en": "Performance Still 03", "ko": "공연 스틸 03"}, "alt": {"en": "Dancer within a scattered particle projection", "ko": "흩어진 입자 투사 속의 무용수"}},
-        {"file": "TheMovementofConverging_4.jpg", "caption": {"en": "Performance Still 04", "ko": "공연 스틸 04"}, "alt": {"en": "Dancer moving beneath swirling particles", "ko": "소용돌이치는 입자 아래에서 움직이는 무용수"}},
-        {"file": "TheMovementofConverging_5.jpg", "caption": {"en": "Exhibition View, Chunman Art for Young Group Exhibition, Seoul, 2023", "ko": "전시 전경, 《Chunman Art for Young》 단체전, 서울, 2023"}, "alt": {"en": "Visitor in headphones watching the dance film on a wall-mounted screen", "ko": "헤드폰을 쓰고 벽에 걸린 화면으로 댄스 필름을 보는 관람객"}},
-        {"file": "TheMovementofConverging_6.jpg", "caption": {"en": "Installation View, LED Media Wall, Ondream Society, Seoul, 2023–2024", "ko": "설치 전경, LED 미디어 월, 온드림 소사이어티, 서울, 2023–2024"}, "alt": {"en": "The dance film on an LED media wall in a hall", "ko": "홀의 LED 미디어 월에 상영 중인 댄스 필름"}}
+        {
+          "file": "TheMovementofConverging_1.jpg",
+          "caption": { "en": "Performance Still 01", "ko": "공연 스틸 01" },
+          "alt": {
+            "en": "Dancer leaning back in front of a projection of circles and lines",
+            "ko": "원과 선이 투사된 벽 앞에서 몸을 뒤로 젖힌 무용수"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_2.jpg",
+          "caption": { "en": "Performance Still 02", "ko": "공연 스틸 02" },
+          "alt": {
+            "en": "Dancer inside a dome of white particles on a dark stage",
+            "ko": "어두운 무대에서 흰 입자로 이루어진 돔 안의 무용수"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_3.jpg",
+          "caption": { "en": "Performance Still 03", "ko": "공연 스틸 03" },
+          "alt": {
+            "en": "Dancer within a scattered particle projection",
+            "ko": "흩어진 입자 투사 속의 무용수"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_4.jpg",
+          "caption": { "en": "Performance Still 04", "ko": "공연 스틸 04" },
+          "alt": {
+            "en": "Dancer moving beneath swirling particles",
+            "ko": "소용돌이치는 입자 아래에서 움직이는 무용수"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_5.jpg",
+          "caption": {
+            "en": "Exhibition View, Chunman Art for Young Group Exhibition, Seoul, 2023",
+            "ko": "전시 전경, 《Chunman Art for Young》 단체전, 서울, 2023"
+          },
+          "alt": {
+            "en": "Visitor in headphones watching the dance film on a wall-mounted screen",
+            "ko": "헤드폰을 쓰고 벽에 걸린 화면으로 댄스 필름을 보는 관람객"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_6.jpg",
+          "caption": {
+            "en": "Installation View, LED Media Wall, Ondream Society, Seoul, 2023–2024",
+            "ko": "설치 전경, LED 미디어 월, 온드림 소사이어티, 서울, 2023–2024"
+          },
+          "alt": {
+            "en": "The dance film on an LED media wall in a hall",
+            "ko": "홀의 LED 미디어 월에 상영 중인 댄스 필름"
+          }
+        }
       ]
     }
   ]

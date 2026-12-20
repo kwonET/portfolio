@@ -35,6 +35,7 @@
       director: "Director",
       duration: "Duration",
       sections: "Sections",
+      allWorks: "All works",
       enlarge: "Enlarge image",
       lightbox: "Image viewer",
       prev: "Previous image",
@@ -56,6 +57,7 @@
       director: "Director",
       duration: "Duration",
       sections: "섹션",
+      allWorks: "전체 작품",
       enlarge: "이미지 크게 보기",
       lightbox: "이미지 보기",
       prev: "이전 이미지",
@@ -658,7 +660,42 @@
     });
   }
 
-  // WORK: titles appear under the WORK menu; one work is shown at a time (work.html#<id>).
+  // WORK index: every work as a small plate with "[01] / title / medium / year" under it.
+  // The thumbnail is works.json "thumbnail": a file name or { "file", "position" } (CSS
+  // object-position inside its box, default bottom left); without one the first image is
+  // used. "gridMedium" ({ "en", "ko" }) is the short medium shown here; the work page keeps
+  // the full "media" list. Numbers follow the order of works.json.
+  function thumbnail(work) {
+    var t = work.thumbnail;
+    if (typeof t === "string") t = { file: t };
+    if (!t || !t.file) t = work.images[0] ? { file: work.images[0].file } : null;
+    if (!t) return el("div", { class: "work-grid__thumb" });
+    var img = image(t.file, "", true);
+    if (t.position) img.style.objectPosition = t.position;
+    return el("div", { class: "work-grid__thumb" }, [img]);
+  }
+
+  function workGrid(works) {
+    return el("section", { class: "work-index", "aria-label": T.allWorks }, [
+      el("ul", { class: "work-grid" }, works.map(function (w, i) {
+        var num = (i + 1 < 10 ? "0" : "") + (i + 1);
+        return el("li", null, [
+          el("a", { class: "work-grid__item", href: "#" + w.id }, [
+            thumbnail(w),
+            el("p", { class: "work-grid__caption" }, [
+              el("span", { class: "work-grid__index", text: "[" + num + "]" }),
+              el("span", { class: "work-grid__title", text: local(w.title) }),
+              el("span", { text: local(w.gridMedium) || w.media.map(local).join(", ") }),
+              el("span", { text: String(w.year) })
+            ])
+          ])
+        ]);
+      }))
+    ]);
+  }
+
+  // WORK: titles appear under the WORK menu. work.html (no hash) shows the index of all
+  // works; work.html#<id> shows one work.
   function renderWork() {
     loadWorks().then(function (data) {
       var works = data.works;
@@ -668,21 +705,38 @@
       }));
       document.querySelector('[data-nav="work"]').insertAdjacentElement("afterend", list);
 
+      var route = null; // what is on screen: a work id, or "" for the index
+      var renders = 0;  // a slower text load must not replace a newer view
+
       function show() {
         var id = decodeURIComponent(location.hash.slice(1));
-        var work = works.filter(function (w) { return w.id === id; })[0] || works[0];
+        var work = works.filter(function (w) { return w.id === id; })[0];
+        var key = work ? work.id : "";
+        if (key === route) return; // hashchange and popstate both report one move
+        route = key;
+        var render = ++renders;
 
         list.querySelectorAll("a").forEach(function (a) {
-          a.classList.toggle("is-active", a.dataset.work === work.id);
+          a.classList.toggle("is-active", !!work && a.dataset.work === work.id);
         });
+        clearSectionMenu();
+        lightbox.close();
+        // the list of works is shown on a work's page only; the index already names them all
+        list.hidden = !work;
+        main.classList.toggle("is-index", !work);
+
+        if (!work) {
+          main.replaceChildren(workGrid(works));
+          window.scrollTo(0, 0);
+          return;
+        }
 
         var load = texts[work.id] || (texts[work.id] = work.description
           ? getLocalText(work.description).catch(function () { return ""; })
           : Promise.resolve(""));
 
-        clearSectionMenu();
-
         load.then(function (md) {
+          if (render !== renders) return;
           if (work.layout === "sections" && work.sections && work.sections.length) {
             var article = sectionedWork(work, md);
             main.replaceChildren(article);
@@ -708,60 +762,86 @@
         });
       }
 
+      // WORK in the menu goes back to the index without reloading the page.
+      document.querySelector('[data-nav="work"]').addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+        e.preventDefault();
+        if (location.hash) history.pushState(null, "", location.pathname + location.search);
+        show();
+        window.scrollTo(0, 0);
+      });
+
       window.addEventListener("hashchange", show);
+      window.addEventListener("popstate", show);
       show();
     }).catch(fail);
   }
 
-  /* ABOUT diagram: one empty cell → one filled cell → a row → a full grid */
-  function marker(cols, rows, pattern, kind) {
-    var m = el("div", { class: "marker" + (kind ? " marker--" + kind : ""), "aria-hidden": "true" });
-    m.style.setProperty("--cols", cols);
-    for (var i = 0; i < cols * rows; i++) {
-      var on = typeof pattern === "function" ? pattern(i) : pattern[i];
-      m.appendChild(el("i", { class: on ? "on" : "" }));
+  /* ABOUT: info/artiststatement.md (KO) or info/en/artiststatement.md (EN), one column.
+     The file is split at "## Heading" lines and each part is shown by what it holds:
+     - prose (paragraphs): the first one is the bio and shows no heading; later ones
+       (the artist statement) show their heading
+     - lines that start with a year ("2024 …", "2023–24 …"): a CV list, year | entry
+     - lines that are only links ("[Email ↗](mailto:…)"): contact links, no heading
+     Nothing here names a section, school or show, so new entries need no code change. */
+
+  var YEAR_LINE = /^(\d{4}(?:\s*[–—-]\s*(?:\d{2,4}|present|현재))?)\s+(.+)$/i;
+  var LINK_LINE = /^\[([^\]]+)\]\(([^)\s]*)\)$/;
+
+  function mdSections(md) {
+    var out = [], cur = null;
+    md.replace(/\r\n?/g, "\n").split("\n").forEach(function (line) {
+      var h = line.match(/^\s*#{1,6}\s+(.+?)\s*#*\s*$/);
+      if (h) { cur = { title: h[1], lines: [] }; out.push(cur); return; }
+      if (!cur) { cur = { title: "", lines: [] }; out.push(cur); }
+      cur.lines.push(line);
+    });
+    return out.filter(function (s) { return s.lines.join("").trim(); });
+  }
+
+  // A real link target: a scheme (https:, mailto:, tel:), or a path / file name.
+  function linkTarget(href) {
+    return /^([a-z][a-z0-9+.-]*:|\/|\.{1,2}\/|#)/i.test(href) || /\.[a-z0-9]{2,5}$/i.test(href);
+  }
+
+  function aboutSection(sec, index) {
+    var rows = sec.lines.map(function (l) { return l.trim(); }).filter(Boolean);
+    var title = el("h2", { class: "about-sec__title", text: sec.title });
+
+    if (rows.every(function (r) { return LINK_LINE.test(r); })) {
+      return el("section", { class: "about-sec about-sec--links", "aria-label": sec.title }, rows.map(function (r) {
+        var m = r.match(LINK_LINE), href = m[2];
+        if (!linkTarget(href)) {
+          // e.g. "(@handle)": not an address, so it is shown as text, not as a broken link
+          console.warn("ABOUT: link without a usable address:", r);
+          return el("p", null, [el("span", { text: m[1], title: href })]);
+        }
+        var external = /^https?:/i.test(href);
+        return el("p", null, [el("a", external
+          ? { href: href, target: "_blank", rel: "noopener noreferrer", text: m[1] }
+          : { href: href, text: m[1] })]);
+      }));
     }
-    if (kind === "grid") {
-      m.addEventListener("mouseover", function (e) {
-        if (e.target.tagName === "I") e.target.classList.toggle("on");
-      });
+
+    if (rows.every(function (r) { return YEAR_LINE.test(r); })) {
+      return el("section", { class: "about-sec about-sec--cv" }, [
+        title,
+        el("dl", { class: "cv" }, rows.map(function (r) {
+          var m = r.match(YEAR_LINE);
+          return el("div", { class: "cv__row" }, [el("dt", { text: m[1] }), el("dd", { text: m[2] })]);
+        }))
+      ]);
     }
-    return m;
+
+    var bio = index === 0;
+    return el("section", { class: "about-sec about-sec--prose" + (bio ? " about-sec--bio" : ""), "aria-label": bio ? sec.title : null }, [
+      bio ? null : title
+    ].concat(paragraphs(sec.lines.join("\n"))));
   }
 
   function renderAbout() {
     getLocalText("artiststatement.md").then(function (md) {
-      var blocks = md.trim().split(/\n\s*\n/);
-      var about = el("section", { class: "about" });
-
-      var markers = [
-        marker(9, 1, [0, 1, 1, 0, 1, 0, 0, 0, 1]),
-        marker(9, 8, function () { return Math.random() < 0.38; }, "grid")
-      ];
-      var singles = [marker(1, 1, [0]), marker(1, 1, [1])];
-
-      about.appendChild(el("div", { class: "about__row" }, [
-        el("div", { class: "text about__intro" }, paragraphs(blocks[0])),
-        singles[0]
-      ]));
-
-      blocks.slice(1).forEach(function (block, i) {
-        var idx = block.indexOf(":");
-        var title = idx > -1 ? block.slice(0, idx).trim() : "";
-        var body = idx > -1 ? block.slice(idx + 1).trim() : block.trim();
-        var m = i === 0 ? singles[1] : markers[i - 1] || null;
-
-        about.appendChild(el("h2", { class: "text about__heading" }, [
-          el("span", { class: "num", text: (i + 1) + "." }),
-          el("span", { text: title })
-        ]));
-        about.appendChild(el("div", { class: "about__row" }, [
-          el("div", { class: "text about__body" }, paragraphs(body)),
-          m
-        ]));
-      });
-
-      main.appendChild(about);
+      main.appendChild(el("article", { class: "about" }, mdSections(md).map(aboutSection)));
     }).catch(fail);
   }
 
