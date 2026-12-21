@@ -53,8 +53,8 @@
               "type": "images",
               "files": [
                 "WeLivebyEatingOneAnother_2026_diagram.png",
-                "WeLivebyEatingOneAnother_2026_audience1.png",
-                "WeLivebyEatingOneAnother_2026_audience2.png"
+                "WeLivebyEatingOneAnother_2026_audience1.jpg",
+                "WeLivebyEatingOneAnother_2026_audience2.jpg"
               ],
               "cols": 2,
               "colsMobile": 1,
@@ -75,7 +75,7 @@
             { "type": "text", "key": "process-images" },
             {
               "type": "image",
-              "file": "WeLivebyEatingOneAnother_2026_8.png",
+              "file": "WeLivebyEatingOneAnother_2026_8.jpg",
               "gap": "m"
             },
             { "type": "text", "key": "process-movement" },
@@ -119,8 +119,8 @@
       "images": [
         {
           "file": "WeLivebyEatingOneAnother_2026_1.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 01", "ko": "공연 스틸 01" },
           "alt": {
             "en": "Dancer crouching on a floor of projected white particles on a dark stage",
@@ -129,8 +129,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_2.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 02", "ko": "공연 스틸 02" },
           "alt": {
             "en": "Dancer over a particle projection on the floor of a red-lit stage",
@@ -139,8 +139,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_3.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 03", "ko": "공연 스틸 03" },
           "alt": {
             "en": "Dancer kneeling inside a projected outline on a pink-lit stage",
@@ -149,8 +149,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_5.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 04", "ko": "공연 스틸 04" },
           "alt": {
             "en": "Dancer bending toward the floor on a green-lit stage",
@@ -159,8 +159,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_6.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 05", "ko": "공연 스틸 05" },
           "alt": {
             "en": "Dancer arching backward on a yellow-green stage",
@@ -169,8 +169,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_7.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Performance Still 06", "ko": "공연 스틸 06" },
           "alt": {
             "en": "Dancer reaching upward on a blue-lit stage",
@@ -178,9 +178,9 @@
           }
         },
         {
-          "file": "WeLivebyEatingOneAnother_2026_8.png",
-          "width": 4800,
-          "height": 3200,
+          "file": "WeLivebyEatingOneAnother_2026_8.jpg",
+          "width": 2400,
+          "height": 1600,
           "caption": {
             "en": "Biological Image Archive / Digital Images",
             "ko": "생물 이미지 아카이브 / 디지털 이미지"
@@ -192,8 +192,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_9.jpg",
-          "width": 3840,
-          "height": 2160,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Visual and Choreographic Study 01",
             "ko": "시각·안무 연구 01"
@@ -205,8 +205,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_10.jpg",
-          "width": 3840,
-          "height": 2160,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Visual and Choreographic Study 02",
             "ko": "시각·안무 연구 02"
@@ -218,8 +218,8 @@
         },
         {
           "file": "WeLivebyEatingOneAnother_2026_11.jpg",
-          "width": 3840,
-          "height": 2160,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Visual and Choreographic Study 03",
             "ko": "시각·안무 연구 03"
@@ -230,9 +230,9 @@
           }
         },
         {
-          "file": "WeLivebyEatingOneAnother_2026_audience1.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "WeLivebyEatingOneAnother_2026_audience1.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Audience Participation 01 / Mobile Web Interaction",
             "ko": "관객 참여 01 / 모바일 웹 인터랙션"
@@ -243,9 +243,9 @@
           }
         },
         {
-          "file": "WeLivebyEatingOneAnother_2026_audience2.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "WeLivebyEatingOneAnother_2026_audience2.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Audience Participation 02 / Mobile Web Interaction",
             "ko": "관객 참여 02 / 모바일 웹 인터랙션"
@@ -285,7 +285,7 @@
       "collaborators": [{ "role": "Co-developer", "name": "Jang Yewon" }],
       "description": "2025.md",
       "website": null,
-      "thumbnail": { "file": "Ganpan_2025_8.png" },
+      "thumbnail": { "file": "Ganpan_2025_8.jpg" },
       "gridMedium": { "en": "Web, Risograph", "ko": "웹, 리소그래프" },
       "layout": "sections",
       "sections": [
@@ -322,7 +322,7 @@
             },
             {
               "type": "images",
-              "files": ["Ganpan_2025_6.png", "Ganpan_2025_7.png"],
+              "files": ["Ganpan_2025_6.jpg", "Ganpan_2025_7.jpg"],
               "cols": 2,
               "colsMobile": 1,
               "gap": "m"
@@ -341,7 +341,7 @@
             { "type": "text", "key": "publication" },
             {
               "type": "image",
-              "file": "Ganpan_2025_8.png",
+              "file": "Ganpan_2025_8.jpg",
               "zoom": true,
               "gap": "m"
             },
@@ -371,8 +371,8 @@
         },
         {
           "file": "Ganpan_2025_1.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Risograph Zine 01", "ko": "리소그래프 진 01" },
           "alt": {
             "en": "Zine cover filled with colorful fragments of Korean lettering",
@@ -381,8 +381,8 @@
         },
         {
           "file": "Ganpan_2025_2.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Risograph Zine 02", "ko": "리소그래프 진 02" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
@@ -391,8 +391,8 @@
         },
         {
           "file": "Ganpan_2025_3.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Risograph Zine 03", "ko": "리소그래프 진 03" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
@@ -401,8 +401,8 @@
         },
         {
           "file": "Ganpan_2025_4.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": { "en": "Risograph Zine 04", "ko": "리소그래프 진 04" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop sign",
@@ -411,8 +411,8 @@
         },
         {
           "file": "Ganpan_2025_5.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Typographic Collage / Digital Art",
             "ko": "타이포그래픽 콜라주 / 디지털 아트"
@@ -423,9 +423,9 @@
           }
         },
         {
-          "file": "Ganpan_2025_6.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "Ganpan_2025_6.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Text Generation / Interactive Web Art",
             "ko": "텍스트 생성 / 인터랙티브 웹 아트"
@@ -436,9 +436,9 @@
           }
         },
         {
-          "file": "Ganpan_2025_7.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "Ganpan_2025_7.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Letter Archive / Interactive Web Art",
             "ko": "글자 아카이브 / 인터랙티브 웹 아트"
@@ -449,9 +449,9 @@
           }
         },
         {
-          "file": "Ganpan_2025_8.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "Ganpan_2025_8.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Publication View / Risograph-Printed Zine, 182 × 257 mm",
             "ko": "출판물 전경 / 리소그래프 인쇄 진, 182 × 257 mm"
@@ -713,8 +713,8 @@
         },
         {
           "file": "DanceintheVirtualTheater_2023_3.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Dance Sequence 03",
             "ko": "댄스 시퀀스 03"
@@ -915,8 +915,8 @@
       "images": [
         {
           "file": "TheMovementofConverging_1.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Performance Still 01",
             "ko": "공연 스틸 01"
@@ -928,8 +928,8 @@
         },
         {
           "file": "TheMovementofConverging_2.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Performance Still 02",
             "ko": "공연 스틸 02"
@@ -954,8 +954,8 @@
         },
         {
           "file": "TheMovementofConverging_4.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Performance Still 04",
             "ko": "공연 스틸 04"
