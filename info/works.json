@@ -556,9 +556,9 @@
             {
               "type": "images",
               "files": [
-                "DanceintheVirtualTheater_2023_web_1.png",
-                "DanceintheVirtualTheater_2023_web_2.png",
-                "DanceintheVirtualTheater_2023_web_3.png"
+                "DanceintheVirtualTheater_2023_web_1.jpg",
+                "DanceintheVirtualTheater_2023_web_2.jpg",
+                "DanceintheVirtualTheater_2023_web_3.jpg"
               ],
               "cols": 3,
               "colsMobile": 1,
@@ -647,9 +647,9 @@
           }
         },
         {
-          "file": "DanceintheVirtualTheater_2023_web_1.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "DanceintheVirtualTheater_2023_web_1.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Movement Input: Lying Down / Web Interface",
             "ko": "동작 입력: 눕다 / 웹 인터페이스"
@@ -660,9 +660,9 @@
           }
         },
         {
-          "file": "DanceintheVirtualTheater_2023_web_2.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "DanceintheVirtualTheater_2023_web_2.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Movement Input: Moving / Web Interface",
             "ko": "동작 입력: 움직이다 / 웹 인터페이스"
@@ -673,9 +673,9 @@
           }
         },
         {
-          "file": "DanceintheVirtualTheater_2023_web_3.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "DanceintheVirtualTheater_2023_web_3.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Movement Input: Standing / Web Interface",
             "ko": "동작 입력: 서다 / 웹 인터페이스"
@@ -822,8 +822,8 @@
                     "ko": "진동 운동"
                   },
                   "files": [
-                    "TheMovementofConverging_Media/sequence1.png",
-                    "TheMovementofConverging_Media/sequence2.png",
+                    "TheMovementofConverging_Media/sequence1.jpg",
+                    "TheMovementofConverging_Media/sequence2.jpg",
                     "TheMovementofConverging_1.jpg"
                   ]
                 },
@@ -833,8 +833,8 @@
                     "ko": "회전 운동"
                   },
                   "files": [
-                    "TheMovementofConverging_Media/sequence3.png",
-                    "TheMovementofConverging_Media/sequence4.png",
+                    "TheMovementofConverging_Media/sequence3.jpg",
+                    "TheMovementofConverging_Media/sequence4.jpg",
                     "TheMovementofConverging_2.jpg"
                   ]
                 },
@@ -844,8 +844,8 @@
                     "ko": "병진 운동"
                   },
                   "files": [
-                    "TheMovementofConverging_Media/sequence5.png",
-                    "TheMovementofConverging_Media/sequence6.png",
+                    "TheMovementofConverging_Media/sequence5.jpg",
+                    "TheMovementofConverging_Media/sequence6.jpg",
                     "TheMovementofConverging_4.jpg"
                   ]
                 }
@@ -880,8 +880,8 @@
             {
               "type": "images",
               "files": [
-                "TheMovementofConverging_ondream2.png",
-                "TheMovementofConverging_ondream3.png"
+                "TheMovementofConverging_ondream2.jpg",
+                "TheMovementofConverging_ondream3.jpg"
               ],
               "cols": 2,
               "colsMobile": 1,
@@ -899,7 +899,7 @@
               "type": "images",
               "files": [
                 "TheMovementofConverging_chunman1.jpg",
-                "TheMovementofConverging_chunman2.png"
+                "TheMovementofConverging_chunman2.jpg"
               ],
               "cols": 2,
               "colsMobile": 1,
@@ -966,9 +966,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence1.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence1.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 01",
             "ko": "미디어아트 / 시퀀스 01"
@@ -979,9 +979,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence2.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence2.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 02",
             "ko": "미디어아트 / 시퀀스 02"
@@ -992,9 +992,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence3.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence3.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 03",
             "ko": "미디어아트 / 시퀀스 03"
@@ -1005,9 +1005,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence4.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence4.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 04",
             "ko": "미디어아트 / 시퀀스 04"
@@ -1018,9 +1018,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence5.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence5.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 05",
             "ko": "미디어아트 / 시퀀스 05"
@@ -1031,9 +1031,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_Media/sequence6.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_Media/sequence6.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Media Art / Sequence 06",
             "ko": "미디어아트 / 시퀀스 06"
@@ -1045,8 +1045,8 @@
         },
         {
           "file": "TheMovementofConverging_ondream1.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Installation View 01",
             "ko": "설치 전경 01"
@@ -1057,9 +1057,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_ondream2.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_ondream2.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Installation View 02",
             "ko": "설치 전경 02"
@@ -1070,9 +1070,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_ondream3.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_ondream3.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Installation View 03",
             "ko": "설치 전경 03"
@@ -1084,8 +1084,8 @@
         },
         {
           "file": "TheMovementofConverging_chunman1.jpg",
-          "width": 3000,
-          "height": 1688,
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Exhibition View 01",
             "ko": "전시 전경 01"
@@ -1096,9 +1096,9 @@
           }
         },
         {
-          "file": "TheMovementofConverging_chunman2.png",
-          "width": 3000,
-          "height": 1688,
+          "file": "TheMovementofConverging_chunman2.jpg",
+          "width": 2000,
+          "height": 1125,
           "caption": {
             "en": "Exhibition View 02",
             "ko": "전시 전경 02"
