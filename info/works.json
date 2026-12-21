@@ -284,11 +284,95 @@
       "myRoles": ["Artist", "Developer"],
       "collaborators": [{ "role": "Co-developer", "name": "Jang Yewon" }],
       "description": "2025.md",
+      "website": null,
       "thumbnail": { "file": "Ganpan_2025_8.png" },
       "gridMedium": { "en": "Web, Risograph", "ko": "웹, 리소그래프" },
+      "layout": "sections",
+      "sections": [
+        {
+          "id": "overview",
+          "title": { "en": "Overview", "ko": "개요" },
+          "blocks": [
+            {
+              "type": "image",
+              "file": "Ganpan_2025_1.jpg",
+              "zoom": true,
+              "eager": true
+            },
+            { "type": "caption", "gap": "s" },
+            { "type": "text", "key": "overview" },
+            { "type": "link", "field": "website", "gap": "s" },
+            { "type": "note", "key": "note", "gap": "m" },
+            { "type": "role" }
+          ]
+        },
+        {
+          "id": "archive",
+          "title": {
+            "en": "Archive & Interaction",
+            "ko": "아카이브와 인터랙션"
+          },
+          "blocks": [
+            { "type": "text", "key": "archive" },
+            {
+              "type": "image",
+              "file": "Ganpan_2025_diagram.png",
+              "zoom": true,
+              "gap": "m"
+            },
+            {
+              "type": "images",
+              "files": ["Ganpan_2025_6.png", "Ganpan_2025_7.png"],
+              "cols": 2,
+              "colsMobile": 1,
+              "gap": "m"
+            },
+            { "type": "image", "file": "Ganpan_2025_5.jpg", "zoom": true }
+          ]
+        },
+        {
+          "id": "publication",
+          "title": {
+            "en": "Risograph Publication",
+            "ko": "리소그래프 출판물"
+          },
+          "nav": { "en": "Publication", "ko": "출판물" },
+          "blocks": [
+            { "type": "text", "key": "publication" },
+            {
+              "type": "image",
+              "file": "Ganpan_2025_8.png",
+              "zoom": true,
+              "gap": "m"
+            },
+            {
+              "type": "images",
+              "files": ["Ganpan_2025_2.jpg", "Ganpan_2025_3.jpg"],
+              "cols": 2,
+              "colsMobile": 2,
+              "gap": "m"
+            },
+            { "type": "credits", "artist": "Bomi Kwon" }
+          ]
+        }
+      ],
       "images": [
         {
+          "file": "Ganpan_2025_diagram.png",
+          "enabled": false,
+          "caption": {
+            "en": "From Urban Signs to Printed Matter",
+            "ko": "도시의 간판에서 인쇄물로"
+          },
+          "alt": {
+            "en": "Diagram of the process from urban signs to printed matter",
+            "ko": "도시의 간판에서 인쇄물로 이어지는 과정을 나타낸 다이어그램"
+          }
+        },
+        {
           "file": "Ganpan_2025_1.jpg",
+          "width": 3000,
+          "height": 1688,
           "caption": { "en": "Risograph Zine 01", "ko": "리소그래프 진 01" },
           "alt": {
             "en": "Zine cover filled with colorful fragments of Korean lettering",
@@ -297,6 +381,8 @@
         },
         {
           "file": "Ganpan_2025_2.jpg",
+          "width": 3000,
+          "height": 1688,
           "caption": { "en": "Risograph Zine 02", "ko": "리소그래프 진 02" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
@@ -305,6 +391,8 @@
         },
         {
           "file": "Ganpan_2025_3.jpg",
+          "width": 3000,
+          "height": 1688,
           "caption": { "en": "Risograph Zine 03", "ko": "리소그래프 진 03" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop front",
@@ -313,6 +401,8 @@
         },
         {
           "file": "Ganpan_2025_4.jpg",
+          "width": 3000,
+          "height": 1688,
           "caption": { "en": "Risograph Zine 04", "ko": "리소그래프 진 04" },
           "alt": {
             "en": "Open zine spread with a Korean letter collage and a photograph of a shop sign",
@@ -321,6 +411,8 @@
         },
         {
           "file": "Ganpan_2025_5.jpg",
+          "width": 3000,
+          "height": 1688,
           "caption": {
             "en": "Typographic Collage / Digital Art",
             "ko": "타이포그래픽 콜라주 / 디지털 아트"
@@ -332,6 +424,8 @@
         },
         {
           "file": "Ganpan_2025_6.png",
+          "width": 3000,
+          "height": 1688,
           "caption": {
             "en": "Text Generation / Interactive Web Art",
             "ko": "텍스트 생성 / 인터랙티브 웹 아트"
@@ -343,6 +437,8 @@
         },
         {
           "file": "Ganpan_2025_7.png",
+          "width": 3000,
+          "height": 1688,
           "caption": {
             "en": "Letter Archive / Interactive Web Art",
             "ko": "글자 아카이브 / 인터랙티브 웹 아트"
@@ -354,6 +450,8 @@
         },
         {
           "file": "Ganpan_2025_8.png",
+          "width": 3000,
+          "height": 1688,
           "caption": {
             "en": "Publication View / Risograph-Printed Zine, 182 × 257 mm",
             "ko": "출판물 전경 / 리소그래프 인쇄 진, 182 × 257 mm"
@@ -369,22 +467,232 @@
       "id": "dance-in-the-virtual-theater",
       "title": "Dance in the Virtual Theater",
       "year": 2024,
-      "media": ["Web", "Interactive Performance"],
+      "media": [
+        "Web",
+        "Interactive Performance"
+      ],
       "format": {
         "type": "web",
         "duration": null,
         "durationSeconds": null,
         "dimensions": null
       },
-      "myRoles": ["Director"],
-      "collaborators": [{ "role": "Dancer", "name": null }],
+      "myRoles": [
+        "Director"
+      ],
+      "collaborators": [
+        {
+          "role": "Dancer",
+          "name": null
+        }
+      ],
       "description": "2024.md",
-      "thumbnail": { "file": "DanceintheVirtualTheater_2023_1.jpg" },
-      "gridMedium": { "en": "Interactive Web", "ko": "인터랙티브 웹" },
+      "website": null,
+      "thumbnail": {
+        "file": "DanceintheVirtualTheater_2023_1.jpg"
+      },
+      "gridMedium": {
+        "en": "Interactive Web",
+        "ko": "인터랙티브 웹"
+      },
+      "layout": "sections",
+      "sections": [
+        {
+          "id": "overview",
+          "title": {
+            "en": "Overview",
+            "ko": "개요"
+          },
+          "blocks": [
+            {
+              "type": "video",
+              "url": "https://youtu.be/ydGQiQHWS-M",
+              "eager": true
+            },
+            {
+              "type": "caption",
+              "gap": "s"
+            },
+            {
+              "type": "text",
+              "key": "overview"
+            },
+            {
+              "type": "link",
+              "field": "website",
+              "gap": "s"
+            },
+            {
+              "type": "note",
+              "key": "note",
+              "gap": "m"
+            },
+            {
+              "type": "role"
+            }
+          ]
+        },
+        {
+          "id": "interaction",
+          "title": {
+            "en": "Audience Interaction",
+            "ko": "관객 인터랙션"
+          },
+          "nav": {
+            "en": "Interaction",
+            "ko": "인터랙션"
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "key": "interaction"
+            },
+            {
+              "type": "image",
+              "file": "DanceintheVirtualTheater_2024_interaction.png",
+              "zoom": true,
+              "gap": "m"
+            },
+            {
+              "type": "images",
+              "files": [
+                "DanceintheVirtualTheater_2023_web_1.png",
+                "DanceintheVirtualTheater_2023_web_2.png",
+                "DanceintheVirtualTheater_2023_web_3.png"
+              ],
+              "cols": 3,
+              "colsMobile": 1,
+              "gap": "m"
+            },
+            {
+              "type": "video",
+              "url": "https://youtu.be/rlRF-jgPC8c"
+            }
+          ]
+        },
+        {
+          "id": "classification",
+          "title": {
+            "en": "Movement Classification",
+            "ko": "움직임 분류"
+          },
+          "nav": {
+            "en": "Classification",
+            "ko": "움직임 분류"
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "key": "classification"
+            },
+            {
+              "type": "image",
+              "file": "DanceintheVirtualTheater_2024_matrix.png",
+              "zoom": true,
+              "gap": "m"
+            }
+          ]
+        },
+        {
+          "id": "documentation",
+          "title": {
+            "en": "Dance Documentation",
+            "ko": "무용 기록"
+          },
+          "nav": {
+            "en": "Documentation",
+            "ko": "기록"
+          },
+          "blocks": [
+            {
+              "type": "images",
+              "files": [
+                "DanceintheVirtualTheater_2023_1.jpg",
+                "DanceintheVirtualTheater_2023_2.jpg",
+                "DanceintheVirtualTheater_2023_3.jpg"
+              ],
+              "cols": 3,
+              "colsMobile": 1
+            },
+            {
+              "type": "credits",
+              "artist": "Bomi Kwon"
+            }
+          ]
+        }
+      ],
       "images": [
         {
+          "file": "DanceintheVirtualTheater_2024_interaction.png",
+          "enabled": false,
+          "caption": {
+            "en": "Audience Interaction Flow",
+            "ko": "관객 인터랙션 과정"
+          },
+          "alt": {
+            "en": "Diagram of how the audience's input becomes a dance sequence",
+            "ko": "관객의 입력이 무용 시퀀스로 이어지는 과정을 나타낸 다이어그램"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2024_matrix.png",
+          "enabled": false,
+          "caption": {
+            "en": "Movement Classification Matrix",
+            "ko": "움직임 분류 매트릭스"
+          },
+          "alt": {
+            "en": "Matrix of everyday movements by emotion and bodily position",
+            "ko": "감정과 신체 상태에 따라 일상의 움직임을 분류한 매트릭스"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2023_web_1.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Movement Input: Lying Down / Web Interface",
+            "ko": "동작 입력: 눕다 / 웹 인터페이스"
+          },
+          "alt": {
+            "en": "Web page with the sentence “Today I lay down,” three clips of the dancer to choose from, and a choice of anger, sadness, or happiness",
+            "ko": "‘나는 오늘 누웠다’ 문장과 선택할 수 있는 무용수 영상 세 개, 화남·슬픔·행복 감정 선택이 있는 웹페이지"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2023_web_2.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Movement Input: Moving / Web Interface",
+            "ko": "동작 입력: 움직이다 / 웹 인터페이스"
+          },
+          "alt": {
+            "en": "Web page with the sentence “Today I moved,” three clips of the dancer to choose from, and a choice of anger, sadness, or happiness",
+            "ko": "‘나는 오늘 움직였다’ 문장과 선택할 수 있는 무용수 영상 세 개, 화남·슬픔·행복 감정 선택이 있는 웹페이지"
+          }
+        },
+        {
+          "file": "DanceintheVirtualTheater_2023_web_3.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Movement Input: Standing / Web Interface",
+            "ko": "동작 입력: 서다 / 웹 인터페이스"
+          },
+          "alt": {
+            "en": "Web page with the sentence “Today I stood,” three clips of the dancer to choose from, and a choice of anger, sadness, or happiness",
+            "ko": "‘나는 오늘 서 있었다’ 문장과 선택할 수 있는 무용수 영상 세 개, 화남·슬픔·행복 감정 선택이 있는 웹페이지"
+          }
+        },
+        {
           "file": "DanceintheVirtualTheater_2023_1.jpg",
-          "caption": { "en": "Dance Sequence 01", "ko": "댄스 시퀀스 01" },
+          "width": 2000,
+          "height": 1125,
+          "caption": {
+            "en": "Dance Sequence 01",
+            "ko": "댄스 시퀀스 01"
+          },
           "alt": {
             "en": "Grid of nine stills of a dancer in a gray room",
             "ko": "회색 공간 속 무용수의 스틸 아홉 장을 배열한 격자"
@@ -392,7 +700,12 @@
         },
         {
           "file": "DanceintheVirtualTheater_2023_2.jpg",
-          "caption": { "en": "Dance Sequence 02", "ko": "댄스 시퀀스 02" },
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Dance Sequence 02",
+            "ko": "댄스 시퀀스 02"
+          },
           "alt": {
             "en": "Three stills of a dancer in a gray room",
             "ko": "회색 공간 속 무용수의 스틸 세 장"
@@ -400,7 +713,12 @@
         },
         {
           "file": "DanceintheVirtualTheater_2023_3.jpg",
-          "caption": { "en": "Dance Sequence 03", "ko": "댄스 시퀀스 03" },
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Dance Sequence 03",
+            "ko": "댄스 시퀀스 03"
+          },
           "alt": {
             "en": "Grid of stills of a dancer in a gray room",
             "ko": "회색 공간 속 무용수의 스틸을 배열한 격자"
@@ -412,26 +730,197 @@
       "id": "the-movement-of-converging",
       "title": "The Movement of Converging",
       "year": 2023,
-      "media": ["Media Art Performance", "Dance Film"],
+      "media": [
+        "Media Art Performance",
+        "Dance Film"
+      ],
       "format": {
         "type": "video",
         "duration": "1:58",
         "durationSeconds": 118,
         "dimensions": null
       },
-      "myRoles": ["Director"],
+      "myRoles": [
+        "Director"
+      ],
       "collaborators": [
-        { "role": "Dancer", "name": "Kang Minji" },
-        { "role": "Sound Artist", "name": "On Jaehyun" },
-        { "role": "Camera Assistant", "name": "Chae Suhan" }
+        {
+          "role": "Dancer",
+          "name": "Kang Minji"
+        },
+        {
+          "role": "Sound Artist",
+          "name": "On Jaehyun"
+        },
+        {
+          "role": "Camera Assistant",
+          "name": "Chae Suhan"
+        }
       ],
       "description": "2023.md",
-      "thumbnail": { "file": "TheMovementofConverging_2.jpg" },
-      "gridMedium": { "en": "Dance Film", "ko": "댄스 필름" },
+      "thumbnail": {
+        "file": "TheMovementofConverging_2.jpg"
+      },
+      "gridMedium": {
+        "en": "Dance Film",
+        "ko": "댄스 필름"
+      },
+      "layout": "sections",
+      "sections": [
+        {
+          "id": "overview",
+          "title": {
+            "en": "Overview",
+            "ko": "개요"
+          },
+          "blocks": [
+            {
+              "type": "video",
+              "url": "https://youtu.be/UsABTnScViw",
+              "eager": true
+            },
+            {
+              "type": "caption",
+              "gap": "s"
+            },
+            {
+              "type": "text",
+              "key": "overview"
+            },
+            {
+              "type": "note",
+              "key": "note",
+              "gap": "m"
+            },
+            {
+              "type": "role"
+            }
+          ]
+        },
+        {
+          "id": "visualization",
+          "title": {
+            "en": "Molecular Visualization",
+            "ko": "분자 운동의 시각화"
+          },
+          "nav": {
+            "en": "Visualization",
+            "ko": "시각화"
+          },
+          "blocks": [
+            {
+              "type": "text",
+              "key": "visualization"
+            },
+            {
+              "type": "compare",
+              "gap": "m",
+              "groups": [
+                {
+                  "label": {
+                    "en": "Vibration",
+                    "ko": "진동 운동"
+                  },
+                  "files": [
+                    "TheMovementofConverging_Media/sequence1.png",
+                    "TheMovementofConverging_Media/sequence2.png",
+                    "TheMovementofConverging_1.jpg"
+                  ]
+                },
+                {
+                  "label": {
+                    "en": "Rotation",
+                    "ko": "회전 운동"
+                  },
+                  "files": [
+                    "TheMovementofConverging_Media/sequence3.png",
+                    "TheMovementofConverging_Media/sequence4.png",
+                    "TheMovementofConverging_2.jpg"
+                  ]
+                },
+                {
+                  "label": {
+                    "en": "Translation",
+                    "ko": "병진 운동"
+                  },
+                  "files": [
+                    "TheMovementofConverging_Media/sequence5.png",
+                    "TheMovementofConverging_Media/sequence6.png",
+                    "TheMovementofConverging_4.jpg"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exhibition",
+          "title": {
+            "en": "Exhibition Documentation",
+            "ko": "전시 기록"
+          },
+          "nav": {
+            "en": "Exhibition",
+            "ko": "전시 기록"
+          },
+          "blocks": [
+            {
+              "type": "info",
+              "text": {
+                "en": "ONSO Media Art Contest 2023 Exhibition, Ondream Society LED Media Wall, Seoul, 2023–2024",
+                "ko": "《ONSO Media Art Contest 2023 Exhibition》, 온드림 소사이어티 LED 미디어 월, 서울, 2023–2024"
+              }
+            },
+            {
+              "type": "image",
+              "file": "TheMovementofConverging_ondream1.jpg",
+              "zoom": true,
+              "gap": "s"
+            },
+            {
+              "type": "images",
+              "files": [
+                "TheMovementofConverging_ondream2.png",
+                "TheMovementofConverging_ondream3.png"
+              ],
+              "cols": 2,
+              "colsMobile": 1,
+              "gap": "s"
+            },
+            {
+              "type": "info",
+              "gap": "l",
+              "text": {
+                "en": "Chunman Art for Young Award Exhibition, Samchully Headquarters, Seoul, 2023",
+                "ko": "《Chunman Art for Young Award Exhibition》, 삼천리 본사, 서울, 2023"
+              }
+            },
+            {
+              "type": "images",
+              "files": [
+                "TheMovementofConverging_chunman1.jpg",
+                "TheMovementofConverging_chunman2.png"
+              ],
+              "cols": 2,
+              "colsMobile": 1,
+              "gap": "s"
+            },
+            {
+              "type": "credits",
+              "artist": "Bomi Kwon"
+            }
+          ]
+        }
+      ],
       "images": [
         {
           "file": "TheMovementofConverging_1.jpg",
-          "caption": { "en": "Performance Still 01", "ko": "공연 스틸 01" },
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Performance Still 01",
+            "ko": "공연 스틸 01"
+          },
           "alt": {
             "en": "Dancer leaning back in front of a projection of circles and lines",
             "ko": "원과 선이 투사된 벽 앞에서 몸을 뒤로 젖힌 무용수"
@@ -439,7 +928,12 @@
         },
         {
           "file": "TheMovementofConverging_2.jpg",
-          "caption": { "en": "Performance Still 02", "ko": "공연 스틸 02" },
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Performance Still 02",
+            "ko": "공연 스틸 02"
+          },
           "alt": {
             "en": "Dancer inside a dome of white particles on a dark stage",
             "ko": "어두운 무대에서 흰 입자로 이루어진 돔 안의 무용수"
@@ -447,7 +941,12 @@
         },
         {
           "file": "TheMovementofConverging_3.jpg",
-          "caption": { "en": "Performance Still 03", "ko": "공연 스틸 03" },
+          "width": 2000,
+          "height": 1125,
+          "caption": {
+            "en": "Performance Still 03",
+            "ko": "공연 스틸 03"
+          },
           "alt": {
             "en": "Dancer within a scattered particle projection",
             "ko": "흩어진 입자 투사 속의 무용수"
@@ -455,17 +954,141 @@
         },
         {
           "file": "TheMovementofConverging_4.jpg",
-          "caption": { "en": "Performance Still 04", "ko": "공연 스틸 04" },
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Performance Still 04",
+            "ko": "공연 스틸 04"
+          },
           "alt": {
             "en": "Dancer moving beneath swirling particles",
             "ko": "소용돌이치는 입자 아래에서 움직이는 무용수"
           }
         },
         {
-          "file": "TheMovementofConverging_5.jpg",
+          "file": "TheMovementofConverging_Media/sequence1.png",
+          "width": 3000,
+          "height": 1688,
           "caption": {
-            "en": "Exhibition View, Chunman Art for Young Group Exhibition, Seoul, 2023",
-            "ko": "전시 전경, 《Chunman Art for Young》 단체전, 서울, 2023"
+            "en": "Media Art / Sequence 01",
+            "ko": "미디어아트 / 시퀀스 01"
+          },
+          "alt": {
+            "en": "Rows of outlined circles along horizontal lines on white",
+            "ko": "흰 바탕에 가로선을 따라 늘어선 원 윤곽선"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_Media/sequence2.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Media Art / Sequence 02",
+            "ko": "미디어아트 / 시퀀스 02"
+          },
+          "alt": {
+            "en": "Outlined circles spreading out from horizontal lines on white",
+            "ko": "흰 바탕에서 가로선을 벗어나 흩어지는 원 윤곽선"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_Media/sequence3.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Media Art / Sequence 03",
+            "ko": "미디어아트 / 시퀀스 03"
+          },
+          "alt": {
+            "en": "A sphere of white particles at the left edge of a black frame",
+            "ko": "검은 화면 왼쪽 가장자리의 흰 입자 구"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_Media/sequence4.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Media Art / Sequence 04",
+            "ko": "미디어아트 / 시퀀스 04"
+          },
+          "alt": {
+            "en": "A sphere of white particles in the center of a black frame",
+            "ko": "검은 화면 가운데의 흰 입자 구"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_Media/sequence5.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Media Art / Sequence 05",
+            "ko": "미디어아트 / 시퀀스 05"
+          },
+          "alt": {
+            "en": "A small particle sphere beside drifting streams of particles",
+            "ko": "흘러가는 입자 줄기 옆의 작은 입자 구"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_Media/sequence6.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Media Art / Sequence 06",
+            "ko": "미디어아트 / 시퀀스 06"
+          },
+          "alt": {
+            "en": "A cloud of white particles drifting across a black frame",
+            "ko": "검은 화면을 가로질러 흘러가는 흰 입자 구름"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_ondream1.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Installation View 01",
+            "ko": "설치 전경 01"
+          },
+          "alt": {
+            "en": "The dance film on an LED media wall in a hall",
+            "ko": "홀의 LED 미디어 월에 상영 중인 댄스 필름"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_ondream2.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Installation View 02",
+            "ko": "설치 전경 02"
+          },
+          "alt": {
+            "en": "The dance film's circle-and-line scene on the LED media wall",
+            "ko": "LED 미디어 월에 상영 중인 댄스 필름의 원과 선 장면"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_ondream3.png",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Installation View 03",
+            "ko": "설치 전경 03"
+          },
+          "alt": {
+            "en": "The LED media wall seen at an angle from the side of the hall",
+            "ko": "홀 측면에서 비스듬히 본 LED 미디어 월"
+          }
+        },
+        {
+          "file": "TheMovementofConverging_chunman1.jpg",
+          "width": 3000,
+          "height": 1688,
+          "caption": {
+            "en": "Exhibition View 01",
+            "ko": "전시 전경 01"
           },
           "alt": {
             "en": "Visitor in headphones watching the dance film on a wall-mounted screen",
@@ -473,14 +1096,16 @@
           }
         },
         {
-          "file": "TheMovementofConverging_6.jpg",
+          "file": "TheMovementofConverging_chunman2.png",
+          "width": 3000,
+          "height": 1688,
           "caption": {
-            "en": "Installation View, LED Media Wall, Ondream Society, Seoul, 2023–2024",
-            "ko": "설치 전경, LED 미디어 월, 온드림 소사이어티, 서울, 2023–2024"
+            "en": "Exhibition View 02",
+            "ko": "전시 전경 02"
           },
           "alt": {
-            "en": "The dance film on an LED media wall in a hall",
-            "ko": "홀의 LED 미디어 월에 상영 중인 댄스 필름"
+            "en": "The dance film on a wall-mounted screen with a wall label",
+            "ko": "벽 캡션과 함께 벽에 걸린 화면에 상영 중인 댄스 필름"
           }
         }
       ]

@@ -659,6 +659,27 @@ video {
 .ws-grid__new-row {
   grid-column-start: 1;
 }
+/* two groups in one section (e.g. two exhibitions) */
+.work--sections .ws-body > .gap-l {
+  margin-top: 56px;
+}
+/* comparison: one column per label, images stacked under it, so rows line up */
+.ws-compare {
+  --cols: 3;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 20px 14px;
+  align-items: start;
+}
+.ws-compare__col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.work--sections .ws-compare__label {
+  margin: 0 0 -12px;
+}
 .ws-zoom {
   display: block;
   padding: 0;
@@ -857,6 +878,20 @@ video {
   .ws-grid {
     grid-template-columns: repeat(var(--cols-m, 1), minmax(0, 1fr));
     gap: 16px 10px;
+  }
+  /* each column follows the one before: label, then its images */
+  .ws-compare {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ws-compare__col {
+    gap: 16px;
+  }
+  .work--sections .ws-compare__label {
+    margin-bottom: -8px;
+  }
+  .work--sections .ws-body > .gap-l {
+    margin-top: 48px;
   }
   .lightbox__stage {
     padding: 52px 8px 0;
