@@ -50,15 +50,19 @@
           "blocks": [
             { "type": "text", "key": "interaction" },
             {
+              "type": "image",
+              "file": "WeLivebyEatingOneAnother_2026_diagram.png",
+              "zoom": true,
+              "gap": "m"
+            },
+            {
               "type": "images",
               "files": [
-                "WeLivebyEatingOneAnother_2026_diagram.png",
                 "WeLivebyEatingOneAnother_2026_audience1.jpg",
                 "WeLivebyEatingOneAnother_2026_audience2.jpg"
               ],
               "cols": 2,
               "colsMobile": 1,
-              "newRow": [1],
               "gap": "m"
             },
             { "type": "video", "url": "https://youtu.be/DQ9TPYi0XHc" }
