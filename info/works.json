@@ -587,7 +587,7 @@
             },
             {
               "type": "image",
-              "file": "DanceintheVirtualTheater_2024_matrix.png",
+              "file": "DanceintheVirtualTheater_2023_diagram.png",
               "zoom": true,
               "gap": "m"
             }
@@ -635,8 +635,9 @@
           }
         },
         {
-          "file": "DanceintheVirtualTheater_2024_matrix.png",
-          "enabled": false,
+          "file": "DanceintheVirtualTheater_2023_diagram.png",
+          "width": 1920,
+          "height": 1080,
           "caption": {
             "en": "Movement Classification Matrix",
             "ko": "움직임 분류 매트릭스"
