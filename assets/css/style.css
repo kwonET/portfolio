@@ -238,6 +238,19 @@ video {
   color: var(--color-text);
 }
 
+/* ---------- footer ---------- */
+.footer {
+  padding: 0 var(--page-padding) var(--page-padding) var(--content-left);
+  color: var(--color-secondary);
+  font-size: var(--font-size-caption);
+  line-height: var(--lh-caption);
+}
+.footer p {
+  max-width: var(--measure);
+  margin: 0;
+  word-break: keep-all;
+}
+
 /* ---------- HOME ---------- */
 
 /* poster and video share one 16:9 box, so nothing moves when the video starts */

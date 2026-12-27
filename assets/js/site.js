@@ -46,7 +46,8 @@
       prev: "Previous image",
       next: "Next image",
       close: "Close",
-      intro: "Making the overlooked perceptible through technology, bodily movement, and audience participation."
+      intro: "Making the overlooked perceptible through technology, bodily movement, and audience participation.",
+      privacy: "For visitor statistics, this site collects IP addresses, approximate location and access information, deleted after 30 days. An external service is used to determine location."
     },
     ko: {
       readMore: ["더 보기", "접기"],
@@ -69,7 +70,8 @@
       prev: "이전 이미지",
       next: "다음 이미지",
       close: "닫기",
-      intro: "기술과 신체의 움직임, 관객의 참여를 통해 쉽게 지나치는 대상과 관계를 감각할 수 있도록 한다."
+      intro: "기술과 신체의 움직임, 관객의 참여를 통해 쉽게 지나치는 대상과 관계를 감각할 수 있도록 한다.",
+      privacy: "방문 통계를 위해 IP와 대략적인 위치, 접속 정보를 수집하며 30일 후 삭제합니다. 위치 확인에 외부 서비스를 이용합니다."
     }
   }[LANG];
 
@@ -90,6 +92,27 @@
     langSwitch.appendChild(btn);
   });
   document.querySelector(".nav").appendChild(langSwitch);
+
+  main.after(el("footer", { class: "footer" }, [el("p", { text: T.privacy })]));
+
+  /* ---------- visit log ---------- */
+  // One record per page load, on the live site only. Nothing waits for it, and a failure is ignored.
+  // Receiver: supabase/functions/visit
+  (function () {
+    if (["bomikwon.com", "www.bomikwon.com"].indexOf(location.hostname) < 0) return;
+    try {
+      fetch("https://bclhltmufdryzencbcge.supabase.co/functions/v1/visit", {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        body: JSON.stringify({
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          path: (location.pathname + location.hash).slice(0, 300),
+          referrer: document.referrer.slice(0, 300)
+        })
+      }).catch(function () {});
+    } catch (e) {}
+  })();
 
   /* ---------- helpers ---------- */
 

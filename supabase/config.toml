@@ -1,0 +1,5 @@
+project_id = "bclhltmufdryzencbcge"
+
+# Called by visitors who are not signed in, so only this function skips the JWT check.
+[functions.visit]
+verify_jwt = false
