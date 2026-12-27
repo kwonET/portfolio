@@ -240,10 +240,10 @@ video {
 
 /* ---------- footer ---------- */
 .footer {
-  padding: 0 var(--page-padding) var(--page-padding) var(--content-left);
-  color: var(--color-secondary);
-  font-size: var(--font-size-caption);
-  line-height: var(--lh-caption);
+  padding: 80px var(--page-padding) var(--page-padding) var(--content-left);
+  color: #767676; /* quiet, and the lightest grey that still reads well on white (4.5:1) */
+  font-size: 11px;
+  line-height: 1.8;
 }
 .footer p {
   max-width: var(--measure);
